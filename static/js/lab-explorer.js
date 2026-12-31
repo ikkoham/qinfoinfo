@@ -212,17 +212,12 @@
         var meta = resolveLocation(currentSection, rawHeading, config, prefToRegion);
         var parsed = parseHeadingAndPi(rawHeading, meta.nonPiParens);
 
-        var displayLabName = parsed.title;
-        if (meta.category !== 'university' && displayLabName.indexOf(meta.organization + ' ') === 0) {
-          displayLabName = displayLabName.slice(meta.organization.length + 1).trim();
-        }
-
         currentLab = {
           id: 'lab-' + (labs.length + 1),
           section: currentSection,
           category: meta.category,
           organization: meta.organization,
-          labName: displayLabName,
+          labName: parsed.title,
           rawHeading: rawHeading,
           pi: parsed.pi,
           fieldsRaw: '',
@@ -923,10 +918,7 @@
           // Title line: mirrors original "研究室名 (PI名)" with docdock link blue
           var titleWrap = document.createElement('div');
           titleWrap.className = 'qlab-card-title';
-          var displayTitle =
-            lab.category === 'university'
-              ? lab.labName
-              : lab.rawHeading.replace(/\s*[（(][^()（）]+[）)]\s*$/, '').trim() || lab.rawHeading;
+          var displayTitle = lab.labName;
 
           if (lab.url) {
             var link = document.createElement('a');
