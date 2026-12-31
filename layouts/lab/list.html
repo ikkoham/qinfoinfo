@@ -1,0 +1,111 @@
+{{ define "main" }}
+{{- $dataset := partial "lab-dataset.html" . -}}
+<div id="qlab-explorer" class="qlab-explorer" hidden>
+  <div id="qlab-intro-bar" class="qlab-intro-bar">
+    <p id="qlab-lead" class="qlab-lead"></p>
+    <div class="qlab-intro-actions">
+      <details id="qlab-policy" class="qlab-policy">
+        <summary>採録対象・掲載基準について</summary>
+        <div id="qlab-policy-body" class="qlab-policy-body"></div>
+      </details>
+      <div class="qlab-view-switch" role="group" aria-label="表示切替">
+        <button type="button" class="qlab-view-btn is-active" data-view-mode="interactive" aria-pressed="true">地図・検索</button>
+        <button type="button" class="qlab-view-btn" data-view-mode="text" aria-pressed="false">テキスト一覧</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="qlab-toolbar" class="qlab-toolbar" role="search" aria-label="研究室の検索・絞り込み">
+    <div class="qlab-search-row">
+      <div class="qlab-search-box">
+        <i class="fa fa-search qlab-search-icon" aria-hidden="true"></i>
+        <input
+          id="qlab-search"
+          type="search"
+          class="qlab-search-input"
+          placeholder="大学名・機関名・研究室名・PI名・研究分野で検索（例：誤り訂正、超伝導、京都）"
+          aria-label="研究室をキーワード検索"
+          autocomplete="off"
+        >
+        <button id="qlab-search-clear" type="button" class="qlab-search-clear" aria-label="検索語をクリア" hidden>×</button>
+      </div>
+      <button id="qlab-reset" type="button" class="qlab-btn-reset" disabled>リセット</button>
+    </div>
+
+    <div class="qlab-filter-selects">
+      <select id="qlab-prefecture" class="qlab-select" aria-label="都道府県で絞り込み">
+        <option value="">都道府県：すべて</option>
+      </select>
+
+      <select id="qlab-organization" class="qlab-select" aria-label="大学・研究機関で絞り込み">
+        <option value="">機関：すべて</option>
+      </select>
+    </div>
+
+    <div class="qlab-tags-row">
+      <span class="qlab-tags-label">分野タグ：</span>
+      <div id="qlab-field-chips" class="qlab-field-chips" role="group" aria-label="研究分野タグで絞り込み（複数選択可）"></div>
+    </div>
+  </div>
+
+  <div id="qlab-workspace" class="qlab-workspace">
+    <div class="qlab-map-panel">
+      <div class="qlab-map-overlay-top">
+        <button id="qlab-fit-japan" type="button" class="qlab-map-btn" title="日本全体を表示">全国表示</button>
+        <div class="qlab-tile-toggle" role="group" aria-label="地図スタイル">
+          <button type="button" class="qlab-tile-btn is-active" data-tile-style="pale" aria-pressed="true">淡色</button>
+          <button type="button" class="qlab-tile-btn" data-tile-style="std" aria-pressed="false">標準</button>
+        </div>
+      </div>
+
+      <div id="qlab-map" class="qlab-map" role="region" aria-label="国内量子情報研究室マップ"></div>
+
+      <div class="qlab-map-legend" aria-hidden="true">
+        <span class="qlab-legend-dot"></span>
+        <span>数字＝研究室数・クリックで拡大 / 絞込</span>
+      </div>
+    </div>
+
+    <div class="qlab-list-panel" aria-live="polite">
+      <div class="qlab-list-header">
+        <div class="qlab-list-header-top">
+          <span class="qlab-list-heading">研究室・研究機関一覧</span>
+          <span id="qlab-stats" class="qlab-stats"></span>
+        </div>
+        <div id="qlab-active-chips" class="qlab-active-chips" hidden></div>
+      </div>
+      <div id="qlab-list" class="qlab-list" role="list"></div>
+    </div>
+  </div>
+
+  <p class="qlab-footnote">
+    ※ 地図上の位置は各キャンパス・研究拠点付近の目安です。
+    地図データ：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a> /
+    <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a> ・
+    データ：<a href="{{ "lab/index.json" | relURL }}" target="_blank" rel="noopener noreferrer">JSON</a> ・
+    追加・修正：<a href="https://github.com/ikkoham/qinfoinfo/blob/main/data/labs.yaml" target="_blank" rel="noopener noreferrer">GitHub (data/labs.yaml)</a>
+  </p>
+</div>
+
+<div id="qlab-source" class="qlab-source">
+  <div id="qlab-intro-source">{{ .Content }}</div>
+  {{- range $sec := .Site.Data.labs.sections }}
+  <h2>{{ $sec.title }}</h2>
+  {{- range $lab := $sec.labs }}
+  <h3>{{ $lab.name }}{{ with $lab.pi }} ({{ delimit . ", " }}){{ end }}</h3>
+  <ul>
+    <li>研究分野: {{ delimit ($lab.fields | default slice) "・" }}</li>
+    {{- if $lab.url }}
+    <li>HP: <a href="{{ $lab.url }}" target="_blank" rel="noopener noreferrer">{{ $lab.url }}</a></li>
+    {{- else }}
+    <li>HP: TBA</li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- end }}
+</div>
+
+<script type="application/json" id="qlab-data">{{ $dataset | jsonify | safeJS }}</script>
+<script defer src="{{ "vendor/leaflet/leaflet.js" | relURL }}"></script>
+<script defer src="{{ "js/lab-explorer.js" | relURL }}"></script>
+{{ end }}

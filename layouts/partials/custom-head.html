@@ -1,4 +1,8 @@
 <link rel="stylesheet" href="/css/custom.css">
+{{ if eq .Section "lab" }}
+<link rel="stylesheet" href="{{ "vendor/leaflet/leaflet.css" | relURL }}">
+<link rel="stylesheet" href="{{ "css/lab-explorer.css" | relURL }}">
+{{ end }}
 
 <script async src="https://www.googletagmanager.com/gtag/js?id=UA-119897491-2"></script>
 <script>

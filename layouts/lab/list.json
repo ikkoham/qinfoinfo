@@ -1,0 +1,1 @@
+{{- partial "lab-dataset.html" . | jsonify (dict "indent" "  ") -}}
