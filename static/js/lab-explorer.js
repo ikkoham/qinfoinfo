@@ -306,13 +306,19 @@
     var allLabs = parsed.labs;
     if (!allLabs.length) return;
 
-    // Populate collapsible policy section from original markdown intro
+    // Populate lead paragraph and collapsible policy details from original markdown intro
+    var leadEl = document.getElementById('qlab-lead');
     var policyBody = document.getElementById('qlab-policy-body');
-    if (policyBody && parsed.introNodes.length) {
-      policyBody.innerHTML = '';
-      parsed.introNodes.forEach(function (node) {
-        policyBody.appendChild(node);
-      });
+    if (parsed.introNodes.length) {
+      if (leadEl && parsed.introNodes[0]) {
+        leadEl.textContent = (parsed.introNodes[0].textContent || '').trim();
+      }
+      if (policyBody) {
+        policyBody.innerHTML = '';
+        parsed.introNodes.slice(1).forEach(function (node) {
+          policyBody.appendChild(node);
+        });
+      }
     }
 
     // Activate enhanced UI and hide raw markdown source by default
@@ -419,7 +425,7 @@
       prefSelect.innerHTML = '';
       var allPrefOpt = document.createElement('option');
       allPrefOpt.value = '';
-      allPrefOpt.textContent = '全都道府県';
+      allPrefOpt.textContent = '都道府県：すべて';
       prefSelect.appendChild(allPrefOpt);
 
       (config.regions || []).forEach(function (region) {
@@ -454,7 +460,7 @@
       orgSelect.innerHTML = '';
       var allOrgOpt = document.createElement('option');
       allOrgOpt.value = '';
-      allOrgOpt.textContent = 'すべての機関';
+      allOrgOpt.textContent = '機関：すべて';
       orgSelect.appendChild(allOrgOpt);
 
       ['university', 'institute', 'corporate'].forEach(function (catId) {
@@ -867,120 +873,145 @@
         return;
       }
 
-      var frag = document.createDocumentFragment();
+      // Group visible labs by original Markdown section (North to South / Institutes / Corporate)
+      var groups = [];
+      var groupMap = {};
       visibleLabs.forEach(function (lab) {
-        var card = document.createElement('div');
-        card.setAttribute('role', 'listitem');
-        card.className = 'qlab-card';
-        if (state.campusKeys && state.campusKeys.indexOf(lab.campusKey) !== -1) {
-          card.classList.add('is-highlighted');
+        if (!groupMap[lab.section]) {
+          groupMap[lab.section] = { section: lab.section, labs: [] };
+          groups.push(groupMap[lab.section]);
         }
+        groupMap[lab.section].labs.push(lab);
+      });
 
-        // Top header row: Organization + category badge
-        var topRow = document.createElement('div');
-        topRow.className = 'qlab-card-top';
+      var frag = document.createDocumentFragment();
+      groups.forEach(function (group) {
+        var groupEl = document.createElement('div');
+        groupEl.className = 'qlab-group';
 
-        var orgEl = document.createElement('span');
-        orgEl.className = 'qlab-card-org';
-        orgEl.textContent = lab.organization;
-        topRow.appendChild(orgEl);
+        var headingEl = document.createElement('div');
+        headingEl.className = 'qlab-group-heading';
+        headingEl.innerHTML =
+          '<span>' + escapeHtml(group.section) + '</span>' +
+          '<span class="qlab-group-count">' + group.labs.length + '件</span>';
+        groupEl.appendChild(headingEl);
 
-        var badge = document.createElement('span');
-        badge.className = 'qlab-cat-badge is-' + lab.category;
-        badge.textContent = categoryShortLabelMap[lab.category] || '';
-        topRow.appendChild(badge);
-        card.appendChild(topRow);
+        group.labs.forEach(function (lab) {
+          var card = document.createElement('div');
+          card.setAttribute('role', 'listitem');
+          card.className = 'qlab-card';
+          if (state.campusKeys && state.campusKeys.indexOf(lab.campusKey) !== -1) {
+            card.classList.add('is-highlighted');
+          }
 
-        // Lab title (external link when URL exists)
-        var titleWrap = document.createElement('div');
-        titleWrap.className = 'qlab-card-title';
-        if (lab.url) {
-          var link = document.createElement('a');
-          link.href = lab.url;
-          link.target = '_blank';
-          link.rel = 'noopener noreferrer';
-          link.className = 'qlab-card-link';
-          link.textContent = lab.labName;
-          var extIcon = document.createElement('i');
-          extIcon.className = 'fa fa-external-link qlab-ext-icon';
-          extIcon.setAttribute('aria-hidden', 'true');
-          link.appendChild(extIcon);
-          titleWrap.appendChild(link);
-        } else {
-          var span = document.createElement('span');
-          span.textContent = lab.labName;
-          titleWrap.appendChild(span);
-          var tba = document.createElement('span');
-          tba.className = 'qlab-tba-badge';
-          tba.textContent = 'HP準備中';
-          titleWrap.appendChild(tba);
-        }
-        card.appendChild(titleWrap);
+          // Title line: mirrors original "研究室名 (PI名)" with docdock link blue
+          var titleWrap = document.createElement('div');
+          titleWrap.className = 'qlab-card-title';
+          var displayTitle =
+            lab.category === 'university'
+              ? lab.labName
+              : lab.rawHeading.replace(/\s*[（(][^()（）]+[）)]\s*$/, '').trim() || lab.rawHeading;
 
-        // PI line
-        if (lab.pi) {
-          var piEl = document.createElement('div');
-          piEl.className = 'qlab-card-pi';
-          piEl.innerHTML =
-            '<i class="fa fa-user-o" aria-hidden="true"></i> <span>' +
-            escapeHtml(lab.pi) +
-            '</span>';
-          card.appendChild(piEl);
-        }
+          if (lab.url) {
+            var link = document.createElement('a');
+            link.href = lab.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'qlab-card-link';
+            link.textContent = displayTitle;
+            var extIcon = document.createElement('i');
+            extIcon.className = 'fa fa-external-link qlab-ext-icon';
+            extIcon.setAttribute('aria-hidden', 'true');
+            link.appendChild(extIcon);
+            titleWrap.appendChild(link);
+          } else {
+            var span = document.createElement('span');
+            span.textContent = displayTitle;
+            titleWrap.appendChild(span);
+          }
 
-        // Research topics as clickable tags
-        if (lab.topics.length) {
-          var topicsWrap = document.createElement('div');
-          topicsWrap.className = 'qlab-card-topics';
-          lab.topics.forEach(function (topic) {
-            var tagBtn = document.createElement('button');
-            tagBtn.type = 'button';
-            tagBtn.className = 'qlab-topic-tag';
-            tagBtn.textContent = topic;
-            tagBtn.title = '「' + topic + '」で検索';
-            tagBtn.addEventListener('click', function () {
-              state.q = topic;
-              state.campusKeys = null;
-              state.campusLabel = '';
-              searchInput.value = topic;
-              renderAll();
+          if (lab.pi) {
+            var piSpan = document.createElement('span');
+            piSpan.className = 'qlab-card-pi-inline';
+            piSpan.textContent = '(' + lab.pi + ')';
+            titleWrap.appendChild(piSpan);
+          }
+
+          if (!lab.url) {
+            var tba = document.createElement('span');
+            tba.className = 'qlab-tba-badge';
+            tba.textContent = 'HP: TBA';
+            titleWrap.appendChild(tba);
+          }
+          card.appendChild(titleWrap);
+
+          // Research fields line: mirrors "- 研究分野: ..." with clickable inline topics
+          if (lab.topics.length) {
+            var fieldsEl = document.createElement('p');
+            fieldsEl.className = 'qlab-card-meta';
+            var labelSpan = document.createElement('span');
+            labelSpan.className = 'qlab-meta-label';
+            labelSpan.textContent = '研究分野: ';
+            fieldsEl.appendChild(labelSpan);
+
+            lab.topics.forEach(function (topic, idx) {
+              if (idx > 0) {
+                var sep = document.createElement('span');
+                sep.className = 'qlab-topic-sep';
+                sep.textContent = '・';
+                fieldsEl.appendChild(sep);
+              }
+              var topicBtn = document.createElement('button');
+              topicBtn.type = 'button';
+              topicBtn.className = 'qlab-topic-inline';
+              topicBtn.textContent = topic;
+              topicBtn.title = '「' + topic + '」で検索';
+              topicBtn.addEventListener('click', function () {
+                state.q = topic;
+                state.campusKeys = null;
+                state.campusLabel = '';
+                searchInput.value = topic;
+                renderAll();
+              });
+              fieldsEl.appendChild(topicBtn);
             });
-            topicsWrap.appendChild(tagBtn);
-          });
-          card.appendChild(topicsWrap);
-        }
+            card.appendChild(fieldsEl);
+          }
 
-        // Footer row: interactive location focus button
-        var footerRow = document.createElement('div');
-        footerRow.className = 'qlab-card-footer';
+          // Footer row: understated map location button
+          var footerRow = document.createElement('div');
+          footerRow.className = 'qlab-card-footer';
 
-        if (lab.lat !== null && lab.lng !== null) {
-          var locBtn = document.createElement('button');
-          locBtn.type = 'button';
-          locBtn.className = 'qlab-loc-btn';
-          locBtn.innerHTML =
-            '<i class="fa fa-map-marker" aria-hidden="true"></i> ' +
-            '<span>' + escapeHtml(lab.prefecture + ' ' + lab.campus) + '</span>';
-          locBtn.title = '地図でこの拠点にフォーカス';
-          locBtn.addEventListener('click', function () {
-            state.campusKeys = [lab.campusKey];
-            state.campusLabel = lab.organization + ' ' + lab.campus;
-            map.setView([lab.lat, lab.lng], 13, { animate: true });
-            renderAll({ skipFit: true });
-            if (window.innerWidth < 992) {
-              mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
-            }
-          });
-          footerRow.appendChild(locBtn);
-        } else {
-          var unmapped = document.createElement('span');
-          unmapped.className = 'qlab-unmapped';
-          unmapped.textContent = '位置情報未登録';
-          footerRow.appendChild(unmapped);
-        }
+          if (lab.lat !== null && lab.lng !== null) {
+            var locBtn = document.createElement('button');
+            locBtn.type = 'button';
+            locBtn.className = 'qlab-loc-btn';
+            locBtn.innerHTML =
+              '<i class="fa fa-map-marker" aria-hidden="true"></i> ' +
+              '<span>' + escapeHtml(lab.prefecture + ' ' + lab.campus) + '</span>';
+            locBtn.title = '地図でこの拠点にフォーカス';
+            locBtn.addEventListener('click', function () {
+              state.campusKeys = [lab.campusKey];
+              state.campusLabel = lab.organization + ' ' + lab.campus;
+              map.setView([lab.lat, lab.lng], 13, { animate: true });
+              renderAll({ skipFit: true });
+              if (window.innerWidth < 992) {
+                mapEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+              }
+            });
+            footerRow.appendChild(locBtn);
+          } else {
+            var unmapped = document.createElement('span');
+            unmapped.className = 'qlab-unmapped';
+            unmapped.textContent = '位置情報未登録';
+            footerRow.appendChild(unmapped);
+          }
 
-        card.appendChild(footerRow);
-        frag.appendChild(card);
+          card.appendChild(footerRow);
+          groupEl.appendChild(card);
+        });
+
+        frag.appendChild(groupEl);
       });
 
       listEl.appendChild(frag);
@@ -1138,6 +1169,7 @@
         var isInteractive = mode === 'interactive';
         workspaceEl.hidden = !isInteractive;
         toolbarEl.hidden = !isInteractive;
+        if (leadEl) leadEl.hidden = !isInteractive;
         if (policyEl) policyEl.hidden = !isInteractive;
         sourceEl.classList.toggle('qlab-source-hidden', isInteractive);
         Array.prototype.forEach.call(viewModeBtns, function (b) {

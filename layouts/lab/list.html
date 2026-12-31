@@ -1,23 +1,16 @@
 {{ define "main" }}
 <div id="qlab-explorer" class="qlab-explorer" hidden>
-  <div class="qlab-top-bar">
-    <details id="qlab-policy" class="qlab-policy">
-      <summary>
-        <i class="fa fa-info-circle" aria-hidden="true"></i>
-        <span>採録対象・掲載基準・編集方法を見る</span>
-      </summary>
-      <div id="qlab-policy-body" class="qlab-policy-body"></div>
-    </details>
-
-    <div class="qlab-view-switch" role="group" aria-label="表示切替">
-      <button type="button" class="qlab-view-btn is-active" data-view-mode="interactive" aria-pressed="true">
-        <i class="fa fa-map-o" aria-hidden="true"></i>
-        <span>マップ・検索</span>
-      </button>
-      <button type="button" class="qlab-view-btn" data-view-mode="text" aria-pressed="false">
-        <i class="fa fa-list-ul" aria-hidden="true"></i>
-        <span>テキスト一覧</span>
-      </button>
+  <div id="qlab-intro-bar" class="qlab-intro-bar">
+    <p id="qlab-lead" class="qlab-lead"></p>
+    <div class="qlab-intro-actions">
+      <details id="qlab-policy" class="qlab-policy">
+        <summary>採録対象・掲載基準について</summary>
+        <div id="qlab-policy-body" class="qlab-policy-body"></div>
+      </details>
+      <div class="qlab-view-switch" role="group" aria-label="表示切替">
+        <button type="button" class="qlab-view-btn is-active" data-view-mode="interactive" aria-pressed="true">地図・検索</button>
+        <button type="button" class="qlab-view-btn" data-view-mode="text" aria-pressed="false">テキスト一覧</button>
+      </div>
     </div>
   </div>
 
@@ -35,28 +28,24 @@
         >
         <button id="qlab-search-clear" type="button" class="qlab-search-clear" aria-label="検索語をクリア" hidden>×</button>
       </div>
+      <button id="qlab-reset" type="button" class="qlab-btn-reset" disabled>リセット</button>
     </div>
 
     <div class="qlab-filter-selects">
       <select id="qlab-category" class="qlab-select" aria-label="機関種別で絞り込み">
-        <option value="">すべての種別</option>
+        <option value="">種別：すべて</option>
         <option value="university">大学</option>
         <option value="institute">研究機関・センター</option>
         <option value="corporate">企業研究機関</option>
       </select>
 
       <select id="qlab-prefecture" class="qlab-select" aria-label="都道府県で絞り込み">
-        <option value="">全都道府県</option>
+        <option value="">都道府県：すべて</option>
       </select>
 
       <select id="qlab-organization" class="qlab-select" aria-label="大学・研究機関で絞り込み">
-        <option value="">すべての機関</option>
+        <option value="">機関：すべて</option>
       </select>
-
-      <button id="qlab-reset" type="button" class="qlab-btn-reset" disabled>
-        <i class="fa fa-undo" aria-hidden="true"></i>
-        <span>リセット</span>
-      </button>
     </div>
 
     <div id="qlab-field-chips" class="qlab-field-chips" role="group" aria-label="研究分野で絞り込み"></div>
@@ -65,10 +54,7 @@
   <div id="qlab-workspace" class="qlab-workspace">
     <div class="qlab-map-panel">
       <div class="qlab-map-overlay-top">
-        <button id="qlab-fit-japan" type="button" class="qlab-map-btn" title="日本全体を表示">
-          <i class="fa fa-globe" aria-hidden="true"></i>
-          <span>全国表示</span>
-        </button>
+        <button id="qlab-fit-japan" type="button" class="qlab-map-btn" title="日本全体を表示">全国表示</button>
         <div class="qlab-tile-toggle" role="group" aria-label="地図スタイル">
           <button type="button" class="qlab-tile-btn is-active" data-tile-style="pale" aria-pressed="true">淡色</button>
           <button type="button" class="qlab-tile-btn" data-tile-style="std" aria-pressed="false">標準</button>
@@ -95,14 +81,12 @@
     </div>
   </div>
 
-  <div class="qlab-footnote">
-    <span>※ 地図上のピンは各キャンパス・研究拠点付近の目安です。</span>
-    <span>
-      地図: <a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a> /
-      <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a> ·
-      <a href="https://github.com/ikkoham/qinfoinfo/issues/new" target="_blank" rel="noopener noreferrer">追加・修正の提案 (GitHub)</a>
-    </span>
-  </div>
+  <p class="qlab-footnote">
+    ※ 地図上の位置は各キャンパス・研究拠点付近の目安です。
+    地図データ：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a> /
+    <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a> ・
+    掲載内容の追加・修正は <a href="https://github.com/ikkoham/qinfoinfo" target="_blank" rel="noopener noreferrer">GitHub</a> の Pull Request または Issue にてお知らせください。
+  </p>
 </div>
 
 <div id="qlab-source" class="qlab-source">
