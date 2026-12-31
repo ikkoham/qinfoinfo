@@ -216,11 +216,11 @@ campuses:
     name: 新宿区・神楽坂キャンパス
     lat: 35.6994
     lng: 139.7414
-  shibaura-omiya:
-    prefecture: 埼玉県
-    name: さいたま市見沼区・大宮キャンパス
-    lat: 35.9511
-    lng: 139.6537
+  shibaura-toyosu:
+    prefecture: 東京都
+    name: 江東区・豊洲キャンパス
+    lat: 35.661
+    lng: 139.7954
   icu-mitaka:
     prefecture: 東京都
     name: 三鷹市・三鷹キャンパス
@@ -326,11 +326,11 @@ campuses:
     name: 目黒区・駒場キャンパス
     lat: 35.6601
     lng: 139.6852
-  utokyo-komaba-research:
-    prefecture: 東京都
-    name: 目黒区・駒場リサーチキャンパス
-    lat: 35.6626
-    lng: 139.6788
+  isct-suzukakedai:
+    prefecture: 神奈川県
+    name: 横浜市緑区・すずかけ台キャンパス
+    lat: 35.5144
+    lng: 139.4828
   waseda-waseda:
     prefecture: 東京都
     name: 新宿区・早稲田キャンパス
@@ -473,9 +473,9 @@ campuses:
     lng: 135.5112
   osu-daito:
     prefecture: 大阪府
-    name: 大東市・中央キャンパス
-    lat: 34.7038
-    lng: 135.6363
+    name: 大東市・東キャンパス
+    lat: 34.7079
+    lng: 135.6398
   kagawa-hayashi:
     prefecture: 香川県
     name: 高松市・林町キャンパス
@@ -509,8 +509,8 @@ campuses:
   optqc-ikebukuro:
     prefecture: 東京都
     name: 豊島区・西池袋
-    lat: 35.7299
-    lng: 139.7073
+    lat: 35.7313
+    lng: 139.7076
   toppan-suido:
     prefecture: 東京都
     name: 文京区・水道
@@ -652,11 +652,10 @@ sections:
         pi: [寺師 弘二]
         fields: [量子コンピュータ, 量子機械学習, 量子シミュレーション, 素粒子物理応用]
         url: "https://www.icepp.s.u-tokyo.ac.jp/what/focus/09.html"
-      - name: 先端科学技術研究センター 量子情報物理工学分野 中村研究室
+      - name: 工学系研究科 物理工学専攻 量子情報物理工学分野 中村研究室
         pi: [中村 泰信]
-        campus: utokyo-komaba-research
         fields: [超伝導量子エレクトロニクス, 量子マグノニクス, 量子ナノメカニクス]
-        url: "http://www.qc.rcast.u-tokyo.ac.jp/"
+        url: "https://www.qipe.t.u-tokyo.ac.jp/"
       - name: 先進科学研究機構 野口研究室
         pi: [野口 篤史]
         campus: utokyo-komaba
@@ -714,6 +713,7 @@ sections:
         url: "http://www.kozuma.phys.titech.ac.jp/"
       - name: 情報理工学院 中田研究室
         pi: [中田 芳史]
+        campus: isct-suzukakedai
         fields: [量子情報, 量子計算, 量子ランダムネス, 量子誤り訂正]
         url: "https://www.qinfo.comp.isct.ac.jp/"
       - name: 科学技術創成研究院 量子コンピューティング研究ユニット 西森研
@@ -794,9 +794,9 @@ sections:
 
   - title: 芝浦工業大学
     category: university
-    default_campus: shibaura-omiya
+    default_campus: shibaura-toyosu
     labs:
-      - name: システム理工学部 電子情報システム学科 量子情報工学研究室
+      - name: 工学部 情報・通信工学課程 量子情報工学研究室
         pi: [渡部 昌平]
         fields: [量子コンピュータ, 量子アルゴリズム, 量子機械学習]
         url: "https://watabegroup.quie.ise.shibaura-it.ac.jp/"
@@ -1126,9 +1126,8 @@ sections:
         pi: [豊田 健二]
         fields: [イオントラップを用いた量子コンピュータ, 量子情報処理]
         url: "https://qiqb.osaka-u.ac.jp/labs/toyoda-gr/"
-      - name: 情報科学研究科 根来研究室
+      - name: 量子情報・量子生命研究センター / 情報科学研究科 根来研究室
         pi: [根来 誠]
-        campus: osaka-suita
         fields: [量子コンピュータ, 磁気共鳴(NMR/MRI)の高感度化]
         url: "https://negoro.qiqb.osaka-u.ac.jp"
       - name: 理学研究科 数学専攻
