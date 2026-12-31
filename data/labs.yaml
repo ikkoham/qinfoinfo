@@ -441,6 +441,106 @@ campuses:
     name: 港区・六本木
     lat: 35.6604
     lng: 139.7292
+  nda-hashirimizu:
+    prefecture: 神奈川県
+    name: 横須賀市・小原台キャンパス
+    lat: 35.2586
+    lng: 139.7212
+  kanazawa-kakuma:
+    prefecture: 石川県
+    name: 金沢市・角間キャンパス
+    lat: 36.5449
+    lng: 136.7091
+  fukui-bunkyo:
+    prefecture: 福井県
+    name: 福井市・文京キャンパス
+    lat: 36.0777
+    lng: 136.2121
+  shizuoka-hamamatsu:
+    prefecture: 静岡県
+    name: 浜松市中央区・浜松キャンパス
+    lat: 34.7253
+    lng: 137.7176
+  mie-kamihama:
+    prefecture: 三重県
+    name: 津市・上浜キャンパス
+    lat: 34.746
+    lng: 136.5245
+  kansai-senriyama:
+    prefecture: 大阪府
+    name: 吹田市・千里山キャンパス
+    lat: 34.7745
+    lng: 135.5112
+  osu-daito:
+    prefecture: 大阪府
+    name: 大東市・中央キャンパス
+    lat: 34.7038
+    lng: 135.6363
+  kagawa-hayashi:
+    prefecture: 香川県
+    name: 高松市・林町キャンパス
+    lat: 34.2943
+    lng: 134.0628
+  kut-kami:
+    prefecture: 高知県
+    name: 香美市・香美キャンパス
+    lat: 33.6206
+    lng: 133.7196
+  psnrd-sendai:
+    prefecture: 宮城県
+    name: 仙台市泉区・明通
+    lat: 38.3422
+    lng: 140.8401
+  tytlabs-nagakute:
+    prefecture: 愛知県
+    name: 長久手市・横道
+    lat: 35.1691
+    lng: 137.0434
+  softbank-takeshiba:
+    prefecture: 東京都
+    name: 港区・竹芝
+    lat: 35.6544
+    lng: 139.7615
+  qunasys-hakusan:
+    prefecture: 東京都
+    name: 文京区・白山
+    lat: 35.716
+    lng: 139.7524
+  optqc-ikebukuro:
+    prefecture: 東京都
+    name: 豊島区・西池袋
+    lat: 35.7299
+    lng: 139.7073
+  toppan-suido:
+    prefecture: 東京都
+    name: 文京区・水道
+    lat: 35.7068
+    lng: 139.7406
+  toyota-bunkyo:
+    prefecture: 東京都
+    name: 文京区・後楽
+    lat: 35.7044
+    lng: 139.751
+  scsk-toyosu:
+    prefecture: 東京都
+    name: 江東区・豊洲
+    lat: 35.657
+    lng: 139.7966
+  mizuhoft-kojimachi:
+    prefecture: 東京都
+    name: 千代田区・麹町
+    lat: 35.6844
+    lng: 139.7418
+  sec-yoga:
+    prefecture: 東京都
+    name: 世田谷区・用賀
+    lat: 35.6266
+    lng: 139.6345
+  devel-kokura:
+    prefecture: 福岡県
+    name: 北九州市小倉北区・浅野
+    lat: 33.8902
+    lng: 130.8855
 
 sections:
   - title: 北海道大学
@@ -540,10 +640,18 @@ sections:
         campus: utokyo-komaba
         fields: [量子情報理論, 量子計算理論, リソース理論]
         url: "https://group.takagi-qi.com/"
+      - name: 工学系研究科 物理工学専攻 高三研究室
+        pi: [高三 和晃]
+        fields: [非平衡量子多体系, 量子情報理論, エンタングルメント]
+        url: "https://www.ap.t.u-tokyo.ac.jp/teachers/01/entry-707.html"
       - name: 工学系研究科 物理工学専攻 武田研究室
         pi: [武田 俊太郎]
         fields: [光量子コンピュータ, 量子光学, 量子情報科学]
         url: "http://www.takedalab.t.u-tokyo.ac.jp/"
+      - name: 素粒子物理国際研究センター (ICEPP)
+        pi: [寺師 弘二]
+        fields: [量子コンピュータ, 量子機械学習, 量子シミュレーション, 素粒子物理応用]
+        url: "https://www.icepp.s.u-tokyo.ac.jp/what/focus/09.html"
       - name: 先端科学技術研究センター 量子情報物理工学分野 中村研究室
         pi: [中村 泰信]
         campus: utokyo-komaba-research
@@ -554,6 +662,10 @@ sections:
         campus: utokyo-komaba
         fields: [超伝導量子ビット, イオントラップを用いた量子実験]
         url: "http://www.sqei.c.u-tokyo.ac.jp"
+      - name: 工学系研究科 電気系工学専攻 長谷川研究室
+        pi: [長谷川 禎彦]
+        fields: [量子情報理論, 量子熱力学, 非平衡統計力学, 量子計算]
+        url: "https://www.hasegawa-lab.net/"
       - name: 工学部物理工学科 大学院工学系研究科物理工学専攻 古澤研
         pi: [古澤 明]
         fields: [光量子コンピュータ, 量子テレポーテーション]
@@ -663,6 +775,10 @@ sections:
         pi: [蔡 兆申]
         fields: [超伝導量子ビット, 超伝導量子エレクトロニクス]
         url: "https://www.rs.tus.ac.jp/tsai/"
+      - name: 理学部第二部 物理学科 堺研究室
+        pi: [堺 和光]
+        fields: [量子計算, トポロジカル量子計算, 量子ウォーク, 量子多体系]
+        url: "https://www.tus.ac.jp/ridai/doc/ji/RIJIA01Detail.php?act=&kin=lab&diu=6ce6"
       - name: 理学部物理学科 佐中研究室
         pi: [佐中 薫]
         fields: [量子もつれ光子発生, 量子検索アルゴリズム, 光量子計測]
@@ -707,6 +823,10 @@ sections:
     category: university
     default_campus: chuo-korakuen
     labs:
+      - name: 理工学部 物理学科 量子凝縮系理論研究室
+        pi: [土屋 俊二]
+        fields: [測定型量子計算, 冷却原子気体, 量子多体系, 量子もつれ]
+        url: "https://www.tsuchiya.r.chuo-u.ac.jp/"
       - name: 理工学部 電気電子情報通信工学科 松崎研究室
         pi: [松崎 雄一郎]
         fields: [量子コンピュータ, 量子情報処理論, 量子センシング]
@@ -720,6 +840,10 @@ sections:
         pi: [今井 浩]
         fields: [量子計算, 計算幾何学, 量子アルゴリズム]
         url: "https://www.meijigakuin.ac.jp/academics/faculty/mathematical_informatics/teacher/imai_hiroshi.html"
+      - name: 情報数理学部
+        pi: [宮寺 隆之]
+        fields: [量子情報理論, 量子基礎論, 量子測定, 量子暗号]
+        url: "https://www.meijigakuin.ac.jp/academics/faculty/mathematical_informatics/teacher/miyadera.html"
 
   - title: 法政大学
     category: university
@@ -816,6 +940,14 @@ sections:
     category: university
     default_campus: ynu-tokiwadai
     labs:
+      - name: 工学研究院 石川研究室
+        pi: [石川 直樹]
+        fields: [無線通信の量子最適化, 量子計算, 量子アルゴリズム, 耐量子物理層セキュリティ]
+        url: "https://ishikawalab.ynu.ac.jp/"
+      - name: 教育学部 電気・情報研究室
+        pi: [北川 晃]
+        fields: [量子光学, 量子情報技術, 光ファイバ工学]
+        url: "http://www.e-lab.ynu.ac.jp/"
       - name: 大学院工学研究院 物理情報工学専攻 小坂研究室
         pi: [小坂 英男]
         fields: [ダイヤモンドNV中心, 量子ネットワーク, 量子テレポーテーション, 量子中継]
@@ -824,6 +956,14 @@ sections:
         pi: [堀切 智之]
         fields: [遠距離量子通信技術, 量子中継, 量子光学]
         url: "http://www.horikiri-lab.ynu.ac.jp"
+
+  - title: 防衛大学校
+    category: university
+    default_campus: nda-hashirimizu
+    labs:
+      - name: 電気情報学群 サイバー・情報工学科
+        pi: [久木田 真吾]
+        fields: [量子センシング (NV中心), 量子照明, 開放量子系, 量子制御]
 
   - title: 北陸先端科学技術大学院大学
     category: university
@@ -834,18 +974,45 @@ sections:
         fields: [ダイヤモンドNV中心, 量子センシング, スピントロニクス]
         url: "https://an-laboratory.com/"
 
+  - title: 金沢大学
+    category: university
+    default_campus: kanazawa-kakuma
+    labs:
+      - name: 理工研究域 電子情報通信学系 量子情報理論研究室
+        pi: [山形 浩一]
+        fields: [量子情報理論, 量子統計推測, 量子機械学習, 光量子回路]
+        url: "https://eic.se.kanazawa-u.ac.jp/laboratories/"
+
   - title: 富山大学
     category: university
     default_campus: toyama-gofuku
     labs:
       - name: 学術研究部都市デザイン学系 量子情報研究室
-        pi: [玉木 潔]
+        pi: [玉木 潔, 水谷 明博]
         fields: [量子暗号通信理論, QKDの安全性解析, 量子情報理論]
         url: "http://quantum.eng.u-toyama.ac.jp/Quantum.html"
       - name: 学術研究部都市デザイン学系 量子制御理論研究室
         pi: [丸山 耕司]
         fields: [量子制御理論, 量子情報理論, マクスウェルの悪魔]
         url: "http://www3.u-toyama.ac.jp/qctheory/"
+
+  - title: 福井大学
+    category: university
+    default_campus: fukui-bunkyo
+    labs:
+      - name: 工学研究科 橘研究室
+        pi: [橘 拓至]
+        fields: [量子ネットワーク, QKDネットワーク, 量子連合学習, 通信ネットワーク]
+        url: "https://www.lab-tachibana.com/"
+
+  - title: 静岡大学
+    category: university
+    default_campus: shizuoka-hamamatsu
+    labs:
+      - name: 情報学部 情報科学科 尾張研究室
+        pi: [尾張 正樹]
+        fields: [量子情報理論, 量子計算, 量子制御, 量子自然言語処理]
+        url: "https://lab.inf.shizuoka.ac.jp/masakiowari/index.html"
 
   - title: 名古屋大学
     category: university
@@ -867,6 +1034,15 @@ sections:
         pi: [ルガル フランソワ]
         fields: [計算量理論, 量子計算, 量子アルゴリズム]
         url: "https://www.math.nagoya-u.ac.jp/~legall/qac/"
+
+  - title: 三重大学
+    category: university
+    default_campus: mie-kamihama
+    labs:
+      - name: 工学研究科 情報工学専攻 コンピュータソフトウェア研究室
+        pi: [河内 亮周]
+        fields: [量子計算理論, 量子アルゴリズム, 耐量子暗号, 計算量理論]
+        url: "https://www.cs.info.mie-u.ac.jp/research.html"
 
   - title: 京都大学
     category: university
@@ -939,6 +1115,10 @@ sections:
         pi: [鈴木 譲, 田中 冬彦]
         fields: [量子系の統計推測, 量子情報幾何, 機械学習]
         url: "http://www.sigmath.es.osaka-u.ac.jp/joe-lab/"
+      - name: 理学研究科 凝縮系量子計算グループ (QIQB兼任)
+        pi: [竹森 那由多]
+        fields: [量子誤り訂正符号, 量子計算, 凝縮系理論]
+        url: "https://cmqc-lab.jp/"
       - name: 量子情報・量子生命研究センター
         pi: [富田 隆文]
         fields: [冷却原子, 量子シミュレーション, 光ピンセット, 量子コンピュータ]
@@ -955,6 +1135,10 @@ sections:
         pi: [藤原 彰夫]
         fields: [量子情報理論, 量子統計推測]
         url: "http://www.math.sci.osaka-u.ac.jp/~fujiwara/"
+      - name: 量子情報・量子生命研究センター
+        pi: [水田 郁]
+        fields: [量子アルゴリズム, 量子シミュレーション, 開放量子系, 量子多体系]
+        url: "https://qiqb.osaka-u.ac.jp/members/article/K_Mizuta"
       - name: 基礎工学研究科 システム創生専攻 御手洗研究室
         pi: [御手洗 光祐]
         fields: [量子アルゴリズム, 量子機械学習, 量子シミュレーション]
@@ -963,6 +1147,24 @@ sections:
         pi: [山本 俊]
         fields: [量子暗号通信, 量子コンピューター, エンタングルメント操作]
         url: "http://qi.mp.es.osaka-u.ac.jp"
+
+  - title: 関西大学
+    category: university
+    default_campus: kansai-senriyama
+    labs:
+      - name: システム理工学部 電気電子情報工学科 量子機能性理論研究室
+        pi: [杉本 貴則]
+        fields: [量子計算, 量子スピン系, トポロジカル物性]
+        url: "https://sites.google.com/view/takanori-sugimoto/"
+
+  - title: 大阪産業大学
+    category: university
+    default_campus: osu-daito
+    labs:
+      - name: 情報デザイン学部 量子情報システム研究室
+        pi: [吉田 雅一]
+        fields: [量子情報科学, 量子暗号, 量子測定, 量子情報教育]
+        url: "https://sites.google.com/view/osu-ims-lab"
 
   - title: 神戸大学
     category: university
@@ -981,6 +1183,24 @@ sections:
         pi: [ホフマン ホルガ]
         fields: [量子光学, 弱測定, 量子測定理論]
         url: "https://home.hiroshima-u.ac.jp/~iinuma/qfg/"
+
+  - title: 香川大学
+    category: university
+    default_campus: kagawa-hayashi
+    labs:
+      - name: 創造工学部 小野研究室
+        pi: [小野 貴史]
+        fields: [量子情報処理, シリコンフォトニクス, 量子計測, 量子光学]
+        url: "https://www.eng.kagawa-u.ac.jp/~t.ono/index.html"
+
+  - title: 高知工科大学
+    category: university
+    default_campus: kut-kami
+    labs:
+      - name: システム工学群 光制御・ネットワーク研究室
+        pi: [小林 弘和]
+        fields: [量子光学, 量子計測, 量子イメージング]
+        url: "https://www.kochi-tech.ac.jp/profile/ja/kobayashi-hirokazu.html"
 
   - title: 九州大学
     category: university
@@ -1130,4 +1350,59 @@ sections:
         campus: mercari-roppongi
         fields: [量子コンピューティング, 量子インターネット, 量子情報技術の応用]
         url: "https://r4d.mercari.com/quantum/"
+      - name: 株式会社豊田中央研究所
+        organization: 豊田中央研究所
+        campus: tytlabs-nagakute
+        fields: [量子アルゴリズム, 量子計算応用, 量子化学, 量子センシング]
+        url: "https://www.tytlabs.co.jp/ja/technology/project/quantum.html"
+      - name: トヨタ自動車株式会社 未来創生センター
+        organization: トヨタ自動車
+        campus: toyota-bunkyo
+        fields: [量子アルゴリズム, 量子最適化, 量子計算応用]
+        url: "https://global.toyota/jp/mobility/frontier-research/40116331.html"
+      - name: ソフトバンク株式会社 先端技術研究所
+        organization: ソフトバンク
+        campus: softbank-takeshiba
+        fields: [量子誤り訂正, 量子計算応用, 量子機械学習]
+        url: "https://www.softbank.jp/corp/technology/research/topics/076/"
+      - name: TOPPANホールディングス株式会社 技術戦略センター 量子技術戦略部
+        organization: TOPPAN
+        campus: toppan-suido
+        fields: [耐量子計算機暗号 (PQC), 量子セキュリティ, 量子機械学習, 量子シミュレーション]
+        url: "https://www.holdings.toppan.com/ja/technology/r-and-d/"
+      - name: 株式会社パナソニック システムネットワークス開発研究所
+        organization: パナソニック
+        campus: psnrd-sendai
+        fields: [量子アニーリング, 量子アルゴリズム, 組合せ最適化]
+        url: "https://group.connect.panasonic.com/psnrd/technology/Informatics.html"
+      - name: SCSK株式会社 知財・技術戦略本部 先進技術開発部
+        organization: SCSK
+        campus: scsk-toyosu
+        fields: [量子アルゴリズム, 量子計算応用, 量子機械学習]
+        url: "https://www.scsk.jp/dreams/04/"
+      - name: みずほ第一フィナンシャルテクノロジー株式会社 リスクマネジメント技術開発部
+        organization: みずほ第一フィナンシャルテクノロジー
+        campus: mizuhoft-kojimachi
+        fields: [量子金融, 量子アルゴリズム, 量子機械学習]
+        url: "https://www.mizuhobank.co.jp/fintec/achievements/research_results/index.html"
+      - name: 株式会社セック
+        organization: セック
+        campus: sec-yoga
+        fields: [量子ソフトウェアスタック (OQTOPUS), 量子コンピュータ制御・運用]
+        url: "https://www.sec.co.jp/ja/sec/rd/quantum.html"
+      - name: 株式会社QunaSys
+        organization: QunaSys
+        campus: qunasys-hakusan
+        fields: [量子ソフトウェア, 量子アルゴリズム, 量子化学, 量子シミュレーション]
+        url: "https://qunasys.com/"
+      - name: OptQC株式会社
+        organization: OptQC
+        campus: optqc-ikebukuro
+        fields: [光量子コンピュータ, 誤り耐性量子計算 (FTQC), 量子誤り訂正符号]
+        url: "https://www.optqc.com/"
+      - name: DEVEL株式会社
+        organization: DEVEL
+        campus: devel-kokura
+        fields: [量子アルゴリズム, 量子最適化, 量子古典ハイブリッド]
+        url: "https://devel-q.com/"
 
