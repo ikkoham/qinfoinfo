@@ -334,6 +334,8 @@ body[data-url="/lab/"] article section.page h1:first-of-type {
   }
   .qlab-field-chips {
     width: 100%;
+    flex: 0 0 auto;
+    align-items: center;
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 0.3rem;
