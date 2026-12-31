@@ -618,6 +618,10 @@ sections:
         pi: [桂 法称]
         fields: [量子多体系, 厳密解, 量子スピン系, 量子情報物性]
         url: "http://park.itc.u-tokyo.ac.jp/hkatsura-lab/index.html"
+      - name: 情報理工学系研究科 電子情報学専攻 門本研究室
+        pi: [門本 淳一郎]
+        fields: [誤り耐性量子計算, 量子誤り訂正デコーダ, 量子コンピュータアーキテクチャ, 集積回路]
+        url: "https://kadomoto-lab.org/"
       - name: 工学部物理工学科 大学院工学系研究科物理工学専攻 香取研
         pi: [香取 秀俊]
         fields: [光格子時計, 量子計測]
@@ -626,6 +630,10 @@ sections:
         pi: [小芦 雅斗]
         fields: [量子情報, 量子光学, 量子暗号]
         url: "http://www.qi.t.u-tokyo.ac.jp/"
+      - name: 工学系研究科 物理工学専攻 小林研究室
+        pi: [小林 良平]
+        fields: [量子誤り訂正符号, 誤り耐性量子計算, 量子多体系, トポロジカル物性]
+        url: "https://ryoheishome.github.io/symmetry/ja/"
       - name: 工学系研究科 物理工学専攻 沙川研究室
         pi: [沙川 貴大]
         fields: [情報熱力学, 非平衡統計力学, 量子測定, 量子情報理論]
