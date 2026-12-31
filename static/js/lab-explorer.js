@@ -366,7 +366,7 @@
     // Application state
     var state = {
       q: '',
-      field: '',
+      tags: [],
       pref: '',
       org: '',
       campusKeys: null, // array of campusKeys selected on map, or null
@@ -375,12 +375,33 @@
       viewMode: 'interactive'
     };
 
+    function toggleFieldTag(fid) {
+      if (!fid) {
+        state.tags = [];
+      } else {
+        var idx = state.tags.indexOf(fid);
+        if (idx === -1) {
+          state.tags = state.tags.concat([fid]);
+        } else {
+          state.tags = state.tags.filter(function (id) {
+            return id !== fid;
+          });
+        }
+      }
+      state.campusKeys = null;
+      state.campusLabel = '';
+      renderAll();
+    }
+
     // Restore initial state from URL query params
     function readStateFromUrl() {
       if (typeof window.URLSearchParams === 'undefined') return;
       var params = new URLSearchParams(window.location.search);
       state.q = params.get('q') || '';
-      state.field = params.get('field') || '';
+      var tagsParam = params.get('tags') || params.get('field') || '';
+      state.tags = tagsParam
+        ? tagsParam.split(',').map(function (s) { return s.trim(); }).filter(function (id) { return !!fieldLabelMap[id]; })
+        : [];
       state.pref = params.get('pref') || '';
       state.org = params.get('org') || '';
       var campusParam = params.get('campus') || '';
@@ -401,7 +422,7 @@
       }
       var params = new URLSearchParams();
       if (state.q) params.set('q', state.q);
-      if (state.field) params.set('field', state.field);
+      if (state.tags.length) params.set('tags', state.tags.join(','));
       if (state.pref) params.set('pref', state.pref);
       if (state.org) params.set('org', state.org);
       if (state.campusKeys && state.campusKeys.length === 1) {
@@ -490,7 +511,7 @@
       allChip.type = 'button';
       allChip.className = 'qlab-field-chip';
       allChip.setAttribute('data-field-id', '');
-      allChip.textContent = 'すべての分野';
+      allChip.textContent = 'すべて';
       fieldChipsEl.appendChild(allChip);
 
       (config.fieldCategories || []).forEach(function (fc) {
@@ -501,8 +522,9 @@
         btn.className = 'qlab-field-chip';
         btn.setAttribute('data-field-id', fc.id);
         btn.innerHTML =
+          '<span class="qlab-tag-hash" aria-hidden="true">#</span>' +
           '<span>' + escapeHtml(fc.label) + '</span>' +
-          '<span class="qlab-chip-count">' + count + '</span>';
+          '<span class="qlab-chip-count">(' + count + ')</span>';
         fieldChipsEl.appendChild(btn);
       });
     }
@@ -553,7 +575,11 @@
     function getBaseFilteredLabs() {
       var tokens = normalizeText(state.q).split(/\s+/).filter(Boolean);
       return allLabs.filter(function (lab) {
-        if (state.field && lab.fieldCategoryIds.indexOf(state.field) === -1) return false;
+        if (state.tags.length) {
+          for (var t = 0; t < state.tags.length; t++) {
+            if (lab.fieldCategoryIds.indexOf(state.tags[t]) === -1) return false;
+          }
+        }
         if (state.pref && lab.prefecture !== state.pref) return false;
         if (state.org && lab.organization !== state.org) return false;
         if (tokens.length) {
@@ -795,15 +821,15 @@
           }
         });
       }
-      if (state.field && fieldLabelMap[state.field]) {
+      state.tags.forEach(function (fid) {
+        if (!fieldLabelMap[fid]) return;
         chips.push({
-          label: '分野: ' + fieldLabelMap[state.field],
+          label: '#' + fieldLabelMap[fid],
           onRemove: function () {
-            state.field = '';
-            renderAll();
+            toggleFieldTag(fid);
           }
         });
-      }
+      });
       if (state.pref) {
         chips.push({
           label: '地域: ' + state.pref,
@@ -968,6 +994,29 @@
             card.appendChild(fieldsEl);
           }
 
+          // Clickable field category tags
+          if (lab.fieldCategoryIds.length) {
+            var tagsWrap = document.createElement('div');
+            tagsWrap.className = 'qlab-card-tags';
+            lab.fieldCategoryIds.forEach(function (fid) {
+              if (!fieldLabelMap[fid]) return;
+              var tagBtn = document.createElement('button');
+              tagBtn.type = 'button';
+              var isSelected = state.tags.indexOf(fid) !== -1;
+              tagBtn.className = 'qlab-card-tag' + (isSelected ? ' is-active' : '');
+              tagBtn.setAttribute('aria-pressed', isSelected ? 'true' : 'false');
+              tagBtn.textContent = '#' + fieldLabelMap[fid];
+              tagBtn.title = isSelected
+                ? '「' + fieldLabelMap[fid] + '」タグの絞り込みを解除'
+                : '「' + fieldLabelMap[fid] + '」タグで絞り込み';
+              tagBtn.addEventListener('click', function () {
+                toggleFieldTag(fid);
+              });
+              tagsWrap.appendChild(tagBtn);
+            });
+            card.appendChild(tagsWrap);
+          }
+
           // Footer row: understated map location button
           var footerRow = document.createElement('div');
           footerRow.className = 'qlab-card-footer';
@@ -1015,14 +1064,15 @@
 
       var chips = fieldChipsEl.querySelectorAll('.qlab-field-chip');
       Array.prototype.forEach.call(chips, function (chip) {
-        var isActive = (chip.getAttribute('data-field-id') || '') === state.field;
+        var fid = chip.getAttribute('data-field-id') || '';
+        var isActive = fid ? state.tags.indexOf(fid) !== -1 : state.tags.length === 0;
         chip.classList.toggle('is-active', isActive);
         chip.setAttribute('aria-pressed', isActive ? 'true' : 'false');
       });
 
       var hasActiveFilter = !!(
         state.q ||
-        state.field ||
+        state.tags.length ||
         state.pref ||
         state.org ||
         (state.campusKeys && state.campusKeys.length)
@@ -1057,14 +1107,14 @@
 
       if (!opts.skipFit) {
         var isDefault =
-          !state.q && !state.field && !state.pref && !state.org && !state.campusKeys;
+          !state.q && !state.tags.length && !state.pref && !state.org && !state.campusKeys;
         fitMapToLabs(visibleLabs, isDefault);
       }
     }
 
     function resetAllFilters() {
       state.q = '';
-      state.field = '';
+      state.tags = [];
       state.pref = '';
       state.org = '';
       state.campusKeys = null;
@@ -1113,10 +1163,7 @@
       var btn = e.target.closest('.qlab-field-chip');
       if (!btn) return;
       var fid = btn.getAttribute('data-field-id') || '';
-      state.field = state.field === fid ? '' : fid;
-      state.campusKeys = null;
-      state.campusLabel = '';
-      renderAll();
+      toggleFieldTag(fid);
     });
 
     fitJapanBtn.addEventListener('click', function () {
@@ -1186,7 +1233,7 @@
     populateFilterOptions();
     readStateFromUrl();
     var hasInitialFilter = !!(
-      state.q || state.field || state.pref || state.org || state.campusKeys
+      state.q || state.tags.length || state.pref || state.org || state.campusKeys
     );
     if (!hasInitialFilter) {
       fitJapanView(false);

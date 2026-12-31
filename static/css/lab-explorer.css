@@ -301,18 +301,39 @@ body[data-url="/lab/"] article section.page h1:first-of-type {
   border-color: var(--qlab-navy);
 }
 
-/* Understated flat field filter strip */
-.qlab-field-chips {
+/* Field tag filter bar (flat docdock tag style) */
+.qlab-tags-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  align-items: center;
+  gap: 0.45rem 0.6rem;
   margin-top: 0.65rem;
   padding-top: 0.65rem;
   border-top: 1px solid var(--qlab-border);
 }
 
+.qlab-tags-label {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--qlab-muted);
+  white-space: nowrap;
+}
+
+.qlab-field-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  flex: 1 1 240px;
+  min-width: 0;
+}
+
 @media (max-width: 640px) {
+  .qlab-tags-row {
+    flex-direction: column;
+    align-items: flex-start;
+  }
   .qlab-field-chips {
+    width: 100%;
     flex-wrap: nowrap;
     overflow-x: auto;
     padding-bottom: 0.3rem;
@@ -327,13 +348,13 @@ body[data-url="/lab/"] article section.page h1:first-of-type {
   border: 1px solid #d4d4d4;
   background: var(--qlab-surface);
   color: #333333;
-  font-size: 0.82rem;
-  padding: 0.22rem 0.58rem;
+  font-size: 0.81rem;
+  padding: 0.2rem 0.55rem;
   border-radius: 2px;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
-  gap: 0.3rem;
+  gap: 0.28rem;
 }
 
 .qlab-field-chip:hover {
@@ -347,13 +368,18 @@ body[data-url="/lab/"] article section.page h1:first-of-type {
   color: #ffffff;
 }
 
+.qlab-tag-hash {
+  opacity: 0.65;
+  font-weight: 600;
+}
+
 .qlab-chip-count {
-  font-size: 0.76rem;
+  font-size: 0.75rem;
   color: #777777;
 }
 
 .qlab-field-chip.is-active .qlab-chip-count {
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.82);
 }
 
 /* Main Split Workspace (Map + Classic Grouped Lab List) */
@@ -779,6 +805,36 @@ body[data-url="/lab/"] article section.page h1:first-of-type {
 
 .qlab-topic-sep {
   color: #999999;
+}
+
+.qlab-card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.35rem;
+}
+
+.qlab-card-tag {
+  border: 1px solid #dcdcdc;
+  background: #f6f6f6;
+  color: #444444;
+  font-size: 0.74rem;
+  line-height: 1.3;
+  padding: 0.1rem 0.42rem;
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.qlab-card-tag:hover {
+  background: #ececec;
+  border-color: #bdbdbd;
+  color: #222222;
+}
+
+.qlab-card-tag.is-active {
+  background: var(--qlab-navy);
+  border-color: var(--qlab-navy);
+  color: #ffffff;
 }
 
 .qlab-card-footer {
