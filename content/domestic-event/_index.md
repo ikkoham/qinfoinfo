@@ -29,8 +29,10 @@ aliases = ["/domestic-conference/", "/domestic-study/"]
 - 3/05(金): **[量子ジョブフェスタ2027 in 東京](https://q-jobfesta.qforum.org/tokyo/)**（室町三井ホール＆カンファレンス）
 - 3/02(火) 〜 3/04(木): **[Biological, Artificial, and Quantum Intelligence 2027 International Workshop (BAQ2027)](https://www.oist.jp/conference/baq2027)**（沖縄・ザ・ムーンビーチ ミュージアムリゾート / OIST主催）
 - 2/16(火): **[第5回量子アニーリング研究会](https://q-portal.riken.jp/event_detail?event_id=E20260325)**（東京科学大学 大岡山キャンパス 西9号館）
+- 2/15(月) 〜 2/18(木): **[RIKEN iTHEMS Workshop on Quantum Error Correction](https://ithems.riken.jp/ja/events/riken-ithems-workshop-on-quantum-error-correction)**（理化学研究所 和光キャンパス）
 - 2/15(月) 〜 2/19(金): **[Kyoto Workshop on Stochastic Thermodynamics and Quantum Information 2027 (STQI2027)](https://indico.yukawa.kyoto-u.ac.jp/event/91/overview)**（京都大学 基礎物理学研究所 益川ホール）
 - 1/28(木): **[Quantum Startup Day 2027 ～出会いの場～](https://qstar.jp/q-star-events/quantum-startup-day-2027)**（虎ノ門ヒルズフォーラム / オンライン）
+- 1/26(火): **[Quantum Computation SG in Kobe](https://ithems.riken.jp/ja/events/quantum-computation-sg-in-kobe)**（理化学研究所 計算科学研究センター iTHEMS Lounge）
 - 1/23(土): **[IPA ITスキルから始める量子コンピューティングセミナー](https://www.ipa.go.jp/jinzai/mitou/event/quantum-seminar-20270123.html)**（赤坂インターシティコンファレンス）
 - 1/19(火): **[IPA 量子コンピューティング技術勉強会（第4回 ITの視点で読み解く量子コンピュータ）](https://www.ipa.go.jp/jinzai/mitou/event/quantum-study-group-202610.html)**（オンライン）
 - 1/18(月) 〜 1/22(金): **[FQM2027: Bridging Theoretical and Experimental Frontiers in Quantum Materials](https://www.oist.jp/conference/fqm2027)**（沖縄科学技術大学院大学 (OIST)）
@@ -54,7 +56,9 @@ aliases = ["/domestic-conference/", "/domestic-study/"]
 - 10/29(木): **[IPA 量子コンピューティング技術勉強会（第1回 量子入門編）](https://www.ipa.go.jp/jinzai/mitou/event/quantum-study-group-202610.html)**（オンライン）
 - 10/29(木): **[第3回 ABCI-Qグランドチャレンジ報告会](https://unit.aist.go.jp/g-quat/ja/events/2026/20261029_ABCI-Q_Grandchallenge_report_session.html)**（オンライン）
 - 10/15(木): **[NEDO懸賞金活用型プログラム／量子コンピュータを用いた社会問題ソリューション開発（Season 1）表彰式](https://qc-challenge.nedo.go.jp/season_1/)**（オンライン）
+- 10/13(火) 〜 10/16(金): **[Quantum Computing for Nuclear Physics (QC-NP 2026)](https://ithems.riken.jp/ja/events/quantum-computing-for-nuclear-physics-qc-np-2026)**（東京大学 本郷キャンパス 理学部1号館）
 - 10/02(金): **[量子情報関東 Student Chapter 第39回研究会](https://quangaroo.web.fc2.com/meetings/39/meeting.html)**（東京大学 駒場IIキャンパス）
+- 9/28(月) 〜 10/02(金): **[Foundations of Quantum Programming Mini-Workshop & Contributed Talks](https://ithems.riken.jp/ja/events/foundations-of-quantum-programming-mini-workshop-contributed-talks)**（九州大学 伊都キャンパス / オンライン）
 - 9/03(木) 〜 9/04(金): **[SIP第3期・BRIDGE連携 公開シンポジウム2026](https://www.qst.go.jp/site/sip3/symposium2026.html)**（TKP赤坂カンファレンスセンター）
 - 8/27(木) 〜 8/28(金): **ABCI-Q セミナー「ゼロからわかるABCI-QシステムH利用のすすめ（再配信）」**（オンライン）
 - 8/20(木): **[第6回G-QuATaaaalk](https://q-portal.riken.jp/event_detail?event_id=E20260203)**（富士通Uvance Innovation Studio）
@@ -64,6 +68,7 @@ aliases = ["/domestic-conference/", "/domestic-study/"]
 - 6/08(月): **第5回 G-QuATaaaalk**（産総研 G-QuAT）
 - 6/04(木) 〜 6/05(金): **Q2B Tokyo 2026**（東京）
 - 5/27(水) 〜 5/29(金): **[第54回量子情報技術研究会 (QIT54)](https://www.ieice.org/es/qit/qit54/)**（シンフォニアテクノロジー響ホール伊勢）
+- 5/25(月) 〜 5/26(火): **[The First RIKEN Quantum International Workshop on Frontiers of Quantum Computing Applications and Quantum-HPC Integration](https://ithems.riken.jp/ja/events/the-first-riken-quantum-international-workshop-on-frontiers-of-quantum-computing-applications-and-quantum-hpc-integration)**（理化学研究所 和光キャンパス）
 - 5/07(木) 〜 5/08(金): **第3回 Quantum CAE研究会**（産総研 G-QuAT）
 - 4/24(金): **第1回 ABCI-Qグランドチャレンジ報告会**（オンライン）
 - 3/31(火): **量子情報関東 Student Chapter 第38回研究会**（慶應義塾大学 矢上キャンパス）
