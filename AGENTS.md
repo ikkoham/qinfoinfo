@@ -84,6 +84,10 @@ Each laboratory entry must follow this structure:
   - Always verify that the URL is public, accessible without login (e.g. avoid private Google Sites), and returns HTTP 200 (no broken redirects or 404s).
   - Prefer the official lab website or dedicated researcher page over general department directories.
   - If no official or personal website exists or is currently under preparation, specify `TBA`.
+- **Interactive Map Coordinates (`data/lab_locations.json`)**:
+  - The `/lab/` interactive map and search UI automatically reads all laboratory entries directly from `content/lab/_index.md`.
+  - Adding a lab under an existing university automatically places it on the map without modifying any other file.
+  - If adding a brand-new university/institution or a lab on a different campus, add its prefecture, campus label, and approximate coordinates to `data/lab_locations.json`.
 
 ---
 

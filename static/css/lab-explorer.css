@@ -1,0 +1,918 @@
+/* ==========================================================================
+   Quantum Lab Explorer (i.qinfo.tech /lab/)
+   Scoped styling harmonized with qinfoinfo's navy (#282B46) theme
+   ========================================================================== */
+
+body[data-url="/lab/"] article > section.page {
+  padding: 1.25rem 2rem 2.5rem;
+  min-width: 0;
+}
+
+body[data-url="/lab/"] article section.page h1:first-of-type {
+  margin: 0.75rem 0 1rem;
+  font-size: 2.2rem;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+}
+
+@media (max-width: 768px) {
+  body[data-url="/lab/"] article > section.page {
+    margin: 0 !important;
+    padding: 0.75rem 0.75rem 2rem !important;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
+  }
+  body[data-url="/lab/"] article section.page h1:first-of-type {
+    font-size: 1.7rem;
+    margin: 0.4rem 0 0.75rem;
+  }
+}
+
+.qlab-source-hidden {
+  display: none !important;
+}
+
+.qlab-explorer {
+  --qlab-navy: #282B46;
+  --qlab-navy-soft: #3B4068;
+  --qlab-accent: #2563EB;
+  --qlab-accent-dark: #1D4ED8;
+  --qlab-selected: #D97706;
+  --qlab-selected-dark: #B45309;
+  --qlab-surface: #FFFFFF;
+  --qlab-bg: #F6F8FB;
+  --qlab-border: #DCE3EE;
+  --qlab-text: #1E293B;
+  --qlab-muted: #5B677B;
+  --qlab-radius: 10px;
+  color: var(--qlab-text);
+  margin-top: 0.25rem;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.qlab-explorer *,
+.qlab-explorer *::before,
+.qlab-explorer *::after {
+  box-sizing: border-box;
+}
+
+/* Top bar: policy summary + view switcher */
+.qlab-top-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  max-width: 100%;
+}
+
+.qlab-policy {
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 100%;
+  background: var(--qlab-bg);
+  border: 1px solid var(--qlab-border);
+  border-radius: var(--qlab-radius);
+  padding: 0.6rem 0.95rem;
+  font-size: 0.9rem;
+}
+
+.qlab-policy summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--qlab-navy);
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  user-select: none;
+}
+
+.qlab-policy summary::-webkit-details-marker {
+  display: none;
+}
+
+.qlab-policy summary::after {
+  content: "\f078";
+  font-family: FontAwesome;
+  font-size: 0.72rem;
+  margin-left: auto;
+  color: var(--qlab-muted);
+  transition: transform 0.2s ease;
+}
+
+.qlab-policy[open] summary::after {
+  transform: rotate(180deg);
+}
+
+.qlab-policy-body {
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--qlab-border);
+  color: #334155;
+  line-height: 1.65;
+  font-size: 0.88rem;
+}
+
+.qlab-policy-body p {
+  margin: 0 0 0.65rem;
+}
+
+.qlab-policy-body ul {
+  margin: 0 0 0.75rem 1.2rem !important;
+  padding-left: 0.5rem;
+}
+
+.qlab-view-switch {
+  display: inline-flex;
+  background: var(--qlab-bg);
+  border: 1px solid var(--qlab-border);
+  border-radius: var(--qlab-radius);
+  padding: 3px;
+  gap: 3px;
+  flex-shrink: 0;
+}
+
+.qlab-view-btn {
+  border: none;
+  background: transparent;
+  color: var(--qlab-muted);
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.42rem 0.8rem;
+  border-radius: 7px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+.qlab-view-btn:hover {
+  color: var(--qlab-navy);
+}
+
+.qlab-view-btn.is-active {
+  background: var(--qlab-navy);
+  color: #FFFFFF;
+}
+
+/* Search & Facet Toolbar */
+.qlab-toolbar {
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+  background: var(--qlab-surface);
+  border: 1px solid var(--qlab-border);
+  border-radius: var(--qlab-radius);
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
+}
+
+.qlab-search-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+}
+
+.qlab-search-box {
+  position: relative;
+  flex: 1 1 240px;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.qlab-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--qlab-muted);
+  pointer-events: none;
+  font-size: 0.95rem;
+  z-index: 2;
+}
+
+.qlab-explorer input.qlab-search-input {
+  width: 100% !important;
+  height: 40px !important;
+  margin: 0 !important;
+  padding: 0 2.4rem 0 2.6rem !important;
+  border: 1px solid var(--qlab-border) !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  line-height: 38px !important;
+  color: var(--qlab-text) !important;
+  background: #FAFBFD !important;
+  box-shadow: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qlab-explorer input.qlab-search-input:focus {
+  outline: none !important;
+  background: #FFFFFF !important;
+  border-color: var(--qlab-accent) !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+.qlab-search-clear {
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: none;
+  border-radius: 50%;
+  background: #E2E8F0;
+  color: #475569;
+  font-size: 0.9rem;
+  line-height: 1;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.qlab-search-clear:hover {
+  background: #CBD5E1;
+  color: #0F172A;
+}
+
+.qlab-filter-selects {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  align-items: center;
+  margin-top: 0.65rem;
+}
+
+.qlab-select {
+  height: 38px;
+  padding: 0 0.7rem;
+  border: 1px solid var(--qlab-border);
+  border-radius: 8px;
+  background-color: #FFFFFF;
+  color: var(--qlab-text);
+  font-size: 0.88rem;
+  min-width: 140px;
+  flex: 1 1 160px;
+  max-width: 260px;
+  cursor: pointer;
+}
+
+.qlab-select:focus {
+  outline: none;
+  border-color: var(--qlab-accent);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+.qlab-btn-reset {
+  height: 38px;
+  padding: 0 0.95rem;
+  border: 1px solid var(--qlab-border);
+  border-radius: 8px;
+  background: var(--qlab-bg);
+  color: var(--qlab-navy);
+  font-size: 0.86rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: background-color 0.15s ease, border-color 0.15s ease, opacity 0.15s ease;
+  white-space: nowrap;
+}
+
+.qlab-btn-reset:hover:not(:disabled) {
+  background: #E8EEF7;
+  border-color: #B8C5DB;
+}
+
+.qlab-btn-reset:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+
+/* Quantum field quick-filter chips */
+.qlab-field-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed #E2E8F0;
+}
+
+.qlab-field-chip {
+  border: 1px solid var(--qlab-border);
+  background: #FFFFFF;
+  color: #334155;
+  font-size: 0.81rem;
+  font-weight: 500;
+  padding: 0.3rem 0.65rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  transition: all 0.15s ease;
+}
+
+.qlab-field-chip:hover {
+  border-color: var(--qlab-navy-soft);
+  background: #F1F5FA;
+  color: var(--qlab-navy);
+}
+
+.qlab-field-chip.is-active {
+  background: var(--qlab-navy);
+  border-color: var(--qlab-navy);
+  color: #FFFFFF;
+}
+
+.qlab-chip-count {
+  font-size: 0.74rem;
+  padding: 0.05rem 0.4rem;
+  border-radius: 999px;
+  background: #EEF2F7;
+  color: #475569;
+  font-weight: 600;
+}
+
+.qlab-field-chip.is-active .qlab-chip-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+}
+
+/* Main Split Workspace (Map + List) */
+.qlab-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .qlab-workspace {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Map Panel */
+.qlab-map-panel {
+  position: relative;
+  border: 1px solid var(--qlab-border);
+  border-radius: var(--qlab-radius);
+  overflow: hidden;
+  background: #E8EEF5;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.05);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+.qlab-map {
+  width: 100%;
+  height: 600px;
+  background: #E8EEF5;
+  z-index: 1;
+}
+
+@media (max-width: 991px) {
+  .qlab-map {
+    height: 390px;
+  }
+}
+
+@media (max-width: 576px) {
+  .qlab-map {
+    height: 330px;
+  }
+}
+
+/* Shield Leaflet tiles and controls from docdock theme global img/a styles */
+.qlab-map img,
+.qlab-map .leaflet-tile,
+.qlab-map .leaflet-marker-icon,
+.qlab-map .leaflet-marker-shadow {
+  margin: 0 !important;
+  max-width: none !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+.qlab-map .leaflet-control-zoom a {
+  text-decoration: none !important;
+  color: var(--qlab-navy) !important;
+}
+
+.qlab-map-overlay-top {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 450;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.qlab-map-btn {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  color: var(--qlab-navy);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.35rem 0.65rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+  transition: background-color 0.15s ease;
+}
+
+.qlab-map-btn:hover {
+  background: #FFFFFF;
+}
+
+.qlab-tile-toggle {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #CBD5E1;
+  border-radius: 7px;
+  padding: 2px;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.12);
+}
+
+.qlab-tile-btn {
+  border: none;
+  background: transparent;
+  color: var(--qlab-muted);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.25rem 0.55rem;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.qlab-tile-btn.is-active {
+  background: var(--qlab-navy);
+  color: #FFFFFF;
+}
+
+.qlab-map-legend {
+  position: absolute;
+  bottom: 24px;
+  right: 10px;
+  z-index: 450;
+  background: rgba(255, 255, 255, 0.92);
+  border: 1px solid #CBD5E1;
+  border-radius: 999px;
+  padding: 0.22rem 0.65rem;
+  font-size: 0.73rem;
+  color: #334155;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.1);
+  pointer-events: none;
+  max-width: calc(100% - 20px);
+}
+
+.qlab-legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--qlab-navy);
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* Custom Leaflet Numbered Cluster Markers */
+.qlab-marker-wrap {
+  background: transparent;
+  border: none;
+}
+
+.qlab-marker {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 2.5px solid #FFFFFF;
+  background: var(--qlab-navy);
+  color: #FFFFFF;
+  font-weight: 700;
+  font-size: 0.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  padding: 0;
+  box-shadow: 0 2px 7px rgba(15, 23, 42, 0.32);
+  transition: transform 0.14s ease, background-color 0.14s ease;
+}
+
+.qlab-marker.is-lg,
+.qlab-marker.is-xl {
+  background: var(--qlab-accent);
+  font-size: 0.86rem;
+}
+
+.qlab-marker:hover {
+  transform: scale(1.1);
+}
+
+.qlab-marker.is-selected {
+  background: var(--qlab-selected);
+  transform: scale(1.12);
+  box-shadow: 0 0 0 3px rgba(217, 119, 6, 0.35), 0 3px 9px rgba(15, 23, 42, 0.35);
+}
+
+.qlab-tooltip {
+  background: rgba(30, 41, 59, 0.94);
+  border: none;
+  border-radius: 7px;
+  color: #FFFFFF;
+  padding: 0.35rem 0.6rem;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.25);
+}
+
+.qlab-tooltip::before {
+  border-top-color: rgba(30, 41, 59, 0.94) !important;
+}
+
+.qlab-tooltip-title {
+  font-weight: 600;
+  font-size: 0.8rem;
+  line-height: 1.3;
+}
+
+.qlab-tooltip-sub {
+  font-size: 0.74rem;
+  color: #CBD5E1;
+}
+
+/* List Panel */
+.qlab-list-panel {
+  border: 1px solid var(--qlab-border);
+  border-radius: var(--qlab-radius);
+  background: var(--qlab-bg);
+  display: flex;
+  flex-direction: column;
+  height: 600px;
+  overflow: hidden;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+  width: 100%;
+  max-width: 100%;
+  min-width: 0;
+}
+
+@media (max-width: 991px) {
+  .qlab-list-panel {
+    height: auto;
+    max-height: none;
+    overflow: visible;
+  }
+}
+
+.qlab-list-header {
+  background: var(--qlab-surface);
+  border-bottom: 1px solid var(--qlab-border);
+  padding: 0.75rem 0.95rem;
+  flex-shrink: 0;
+}
+
+.qlab-list-header-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.qlab-list-heading {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--qlab-navy);
+}
+
+.qlab-stats {
+  font-size: 0.85rem;
+  color: var(--qlab-muted);
+}
+
+.qlab-stats strong {
+  color: var(--qlab-navy);
+  font-size: 0.95rem;
+}
+
+.qlab-active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.qlab-active-chip {
+  border: 1px solid #FCD34D;
+  background: #FFFBEB;
+  color: #92400E;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.qlab-active-chip:hover {
+  background: #FEF3C7;
+}
+
+.qlab-active-chip-x {
+  font-weight: 700;
+  font-size: 0.88rem;
+  line-height: 1;
+}
+
+.qlab-list {
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (max-width: 991px) {
+  .qlab-list {
+    overflow-y: visible;
+  }
+}
+
+/* Lab Cards */
+.qlab-card {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  background: var(--qlab-surface);
+  border: 1px solid var(--qlab-border);
+  border-radius: 9px;
+  padding: 0.85rem 0.95rem;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.qlab-card:hover {
+  border-color: #B8C5DB;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.06);
+}
+
+.qlab-card.is-highlighted {
+  border-color: #F59E0B;
+  box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35);
+}
+
+.qlab-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+}
+
+.qlab-card-org {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--qlab-muted);
+}
+
+.qlab-cat-badge {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.1rem 0.45rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.qlab-cat-badge.is-university {
+  background: #EEF2FF;
+  color: #3730A3;
+}
+
+.qlab-cat-badge.is-institute {
+  background: #F0FDFA;
+  color: #0F766E;
+}
+
+.qlab-cat-badge.is-corporate {
+  background: #F1F5F9;
+  color: #334155;
+}
+
+.qlab-card-title {
+  font-size: 0.98rem;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--qlab-text);
+  margin-bottom: 0.35rem;
+}
+
+.qlab-card-link {
+  color: var(--qlab-navy) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+.qlab-card-link:hover {
+  color: var(--qlab-accent) !important;
+  text-decoration: underline !important;
+}
+
+.qlab-ext-icon {
+  margin-left: 0.35rem;
+  font-size: 0.76rem;
+  opacity: 0.7;
+}
+
+.qlab-tba-badge {
+  display: inline-block;
+  margin-left: 0.45rem;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.08rem 0.4rem;
+  border-radius: 4px;
+  background: #F1F5F9;
+  color: #64748B;
+  vertical-align: middle;
+}
+
+.qlab-card-pi {
+  font-size: 0.86rem;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 0.45rem;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.qlab-card-pi i {
+  color: var(--qlab-muted);
+  font-size: 0.8rem;
+}
+
+.qlab-card-topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-bottom: 0.55rem;
+}
+
+.qlab-topic-tag {
+  border: 1px solid #E2E8F0;
+  background: #F8FAFC;
+  color: #475569;
+  font-size: 0.75rem;
+  line-height: 1.35;
+  padding: 0.15rem 0.48rem;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: left;
+  transition: background-color 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+}
+
+.qlab-topic-tag:hover {
+  background: #EEF2FF;
+  border-color: #C7D2FE;
+  color: #3730A3;
+}
+
+.qlab-card-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.4rem;
+  border-top: 1px solid #F1F5F9;
+}
+
+.qlab-loc-btn {
+  border: none;
+  background: transparent;
+  color: var(--qlab-accent-dark);
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 0.2rem 0.4rem;
+  margin-left: -0.4rem;
+  border-radius: 6px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  text-align: left;
+  transition: background-color 0.15s ease;
+}
+
+.qlab-loc-btn:hover {
+  background: #EFF6FF;
+}
+
+.qlab-unmapped {
+  font-size: 0.78rem;
+  color: #94A3B8;
+}
+
+/* Empty State */
+.qlab-empty {
+  text-align: center;
+  padding: 2.5rem 1.25rem;
+  background: var(--qlab-surface);
+  border: 1px dashed var(--qlab-border);
+  border-radius: 9px;
+}
+
+.qlab-empty-title {
+  font-weight: 700;
+  font-size: 0.96rem;
+  color: var(--qlab-navy);
+  margin: 0 0 0.4rem;
+}
+
+.qlab-empty-desc {
+  font-size: 0.85rem;
+  color: var(--qlab-muted);
+  margin: 0 0 1rem;
+}
+
+.qlab-btn-secondary {
+  border: 1px solid var(--qlab-navy);
+  background: var(--qlab-navy);
+  color: #FFFFFF;
+  font-size: 0.85rem;
+  font-weight: 600;
+  padding: 0.45rem 1rem;
+  border-radius: 7px;
+  cursor: pointer;
+}
+
+.qlab-btn-secondary:hover {
+  background: var(--qlab-navy-soft);
+}
+
+/* Attribution & Footer Note */
+.qlab-footnote {
+  margin-top: 0.85rem;
+  padding: 0.65rem 0.9rem;
+  background: var(--qlab-bg);
+  border: 1px solid var(--qlab-border);
+  border-radius: var(--qlab-radius);
+  font-size: 0.8rem;
+  color: var(--qlab-muted);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.qlab-footnote a {
+  color: var(--qlab-accent-dark);
+  text-decoration: underline;
+}
+
+/* Responsive tweaks for filter bar */
+@media (max-width: 640px) {
+  .qlab-select {
+    max-width: none;
+    flex: 1 1 100%;
+  }
+  .qlab-btn-reset {
+    width: 100%;
+    justify-content: center;
+  }
+  .qlab-field-chips {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    padding-bottom: 0.35rem;
+    -webkit-overflow-scrolling: touch;
+  }
+  .qlab-field-chip {
+    flex: 0 0 auto;
+  }
+}
