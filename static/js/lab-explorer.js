@@ -31,301 +31,99 @@
     return /^https?:\/\//i.test((url || '').trim());
   }
 
-  function parseHeadingAndPi(rawHeading, nonPiParens) {
-    var trimmed = (rawHeading || '').trim();
-    var match = trimmed.match(/^(.*?)\s*[（(]([^()（）]+)[）)]\s*$/);
-    if (!match) {
-      return { title: trimmed, pi: '' };
-    }
-    var candidate = match[2].trim();
-    if (Array.isArray(nonPiParens) && nonPiParens.indexOf(candidate) !== -1) {
-      return { title: trimmed, pi: '' };
-    }
-    return {
-      title: match[1].trim() || trimmed,
-      pi: candidate
-    };
-  }
-
-  function splitResearchTopics(rawFields) {
-    if (!rawFields) return [];
-    var parts = [];
-    var current = '';
-    var depth = 0;
-    for (var i = 0; i < rawFields.length; i++) {
-      var ch = rawFields[i];
-      if (ch === '(' || ch === '（') {
-        depth++;
-        current += ch;
-      } else if (ch === ')' || ch === '）') {
-        if (depth > 0) depth--;
-        current += ch;
-      } else if (depth === 0 && (ch === '・' || ch === '、' || ch === '，' || ch === ',')) {
-        var token = current.trim();
-        if (token) parts.push(token);
-        current = '';
-      } else {
-        current += ch;
-      }
-    }
-    var tail = current.trim();
-    if (tail) parts.push(tail);
-    return parts;
-  }
-
-  function buildPrefectureToRegionMap(regions) {
-    var map = {};
-    (regions || []).forEach(function (region) {
-      (region.prefectures || []).forEach(function (pref) {
-        map[pref] = { id: region.id, label: region.label };
+  function prepareLabs(rawLabs, fieldLabelMap) {
+    return (rawLabs || []).map(function (item) {
+      var piList = Array.isArray(item.pi) ? item.pi : [];
+      var piText = piList.join(', ');
+      var topics = Array.isArray(item.fields) ? item.fields : [];
+      var tags = Array.isArray(item.tags) ? item.tags : [];
+      var tagLabels = tags.map(function (id) {
+        return fieldLabelMap[id] || '';
       });
+      var lat = typeof item.lat === 'number' ? item.lat : null;
+      var lng = typeof item.lng === 'number' ? item.lng : null;
+      var campusKey =
+        item.campusId ||
+        (lat !== null && lng !== null
+          ? [item.prefecture || '', item.campus || '', lat.toFixed(4), lng.toFixed(4)].join('|')
+          : '');
+
+      return {
+        id: item.id || '',
+        section: item.section || '',
+        category: item.category || 'university',
+        organization: item.organization || item.section || '',
+        labName: item.name || '',
+        pi: piText,
+        topics: topics,
+        fieldCategoryIds: tags,
+        url: isSafeHttpUrl(item.url) ? item.url.trim() : '',
+        prefecture: item.prefecture || '',
+        campus: item.campus || '',
+        regionLabel: item.region || '',
+        lat: lat,
+        lng: lng,
+        campusKey: campusKey,
+        searchText: normalizeText(
+          [
+            item.section,
+            item.organization,
+            item.name,
+            piText,
+            topics.join(' '),
+            tagLabels.join(' '),
+            item.prefecture,
+            item.campus,
+            item.region
+          ].join(' ')
+        )
+      };
     });
-    return map;
-  }
-
-  function matchFieldCategories(fieldsText, fieldCategories) {
-    var norm = normalizeText(fieldsText);
-    var matched = [];
-    (fieldCategories || []).forEach(function (cat) {
-      var hit = (cat.keywords || []).some(function (kw) {
-        return norm.indexOf(normalizeText(kw)) !== -1;
-      });
-      if (hit) matched.push(cat.id);
-    });
-    return matched;
-  }
-
-  function resolveLocation(sectionTitle, rawHeading, config, prefToRegion) {
-    var category = 'university';
-    if (sectionTitle === '研究機関・センター') {
-      category = 'institute';
-    } else if (sectionTitle === '企業研究機関') {
-      category = 'corporate';
-    }
-
-    var organization = sectionTitle;
-    var loc = null;
-    var nonPiParens = [];
-
-    if (category === 'university') {
-      var baseInst = (config.institutions || {})[sectionTitle];
-      if (baseInst) {
-        loc = {
-          prefecture: baseInst.prefecture,
-          campus: baseInst.campus,
-          lat: baseInst.lat,
-          lng: baseInst.lng
-        };
-      }
-      var overrides = config.campusOverrides || [];
-      for (var i = 0; i < overrides.length; i++) {
-        var ov = overrides[i];
-        if (ov.institution !== sectionTitle) continue;
-        var matchedOv = (ov.match || []).some(function (kw) {
-          return rawHeading.indexOf(kw) !== -1;
-        });
-        if (matchedOv) {
-          loc = {
-            prefecture: ov.prefecture,
-            campus: ov.campus,
-            lat: ov.lat,
-            lng: ov.lng
-          };
-          break;
-        }
-      }
-    } else {
-      var named = config.namedEntries || [];
-      for (var j = 0; j < named.length; j++) {
-        var entry = named[j];
-        var matchedNamed = (entry.match || []).some(function (kw) {
-          return rawHeading.indexOf(kw) !== -1;
-        });
-        if (matchedNamed) {
-          organization = entry.organization || sectionTitle;
-          nonPiParens = entry.nonPiParens || [];
-          loc = {
-            prefecture: entry.prefecture,
-            campus: entry.campus,
-            lat: entry.lat,
-            lng: entry.lng
-          };
-          break;
-        }
-      }
-    }
-
-    var region = loc && loc.prefecture && prefToRegion[loc.prefecture]
-      ? prefToRegion[loc.prefecture]
-      : { id: '', label: '' };
-
-    var campusKey = loc
-      ? [loc.prefecture, loc.campus, loc.lat.toFixed(4), loc.lng.toFixed(4)].join('|')
-      : '';
-
-    return {
-      category: category,
-      organization: organization,
-      prefecture: loc ? loc.prefecture : '',
-      campus: loc ? loc.campus : '',
-      regionId: region.id,
-      regionLabel: region.label,
-      lat: loc ? loc.lat : null,
-      lng: loc ? loc.lng : null,
-      campusKey: campusKey,
-      nonPiParens: nonPiParens
-    };
-  }
-
-  function parseLabsFromSource(sourceEl, config) {
-    var prefToRegion = buildPrefectureToRegionMap(config.regions);
-    var introNodes = [];
-    var labs = [];
-    var currentSection = '';
-    var currentLab = null;
-    var seenFirstH2 = false;
-
-    function finalizeLab() {
-      if (!currentLab) return;
-      labs.push(currentLab);
-      currentLab = null;
-    }
-
-    var children = Array.prototype.slice.call(sourceEl.children);
-    children.forEach(function (el) {
-      var tag = el.tagName;
-      if (tag === 'H2') {
-        seenFirstH2 = true;
-        finalizeLab();
-        currentSection = (el.textContent || '').trim();
-        return;
-      }
-
-      if (!seenFirstH2) {
-        introNodes.push(el.cloneNode(true));
-        return;
-      }
-
-      if (tag === 'H3') {
-        finalizeLab();
-        var rawHeading = (el.textContent || '').trim();
-        var meta = resolveLocation(currentSection, rawHeading, config, prefToRegion);
-        var parsed = parseHeadingAndPi(rawHeading, meta.nonPiParens);
-
-        currentLab = {
-          id: 'lab-' + (labs.length + 1),
-          section: currentSection,
-          category: meta.category,
-          organization: meta.organization,
-          labName: parsed.title,
-          rawHeading: rawHeading,
-          pi: parsed.pi,
-          fieldsRaw: '',
-          topics: [],
-          fieldCategoryIds: [],
-          url: '',
-          prefecture: meta.prefecture,
-          campus: meta.campus,
-          regionId: meta.regionId,
-          regionLabel: meta.regionLabel,
-          lat: meta.lat,
-          lng: meta.lng,
-          campusKey: meta.campusKey,
-          searchText: ''
-        };
-        return;
-      }
-
-      if (tag === 'UL' && currentLab) {
-        var items = el.querySelectorAll('li');
-        Array.prototype.forEach.call(items, function (li) {
-          var text = (li.textContent || '').trim();
-          var fieldMatch = text.match(/^研究分野\s*[:：]\s*(.+)$/);
-          if (fieldMatch) {
-            currentLab.fieldsRaw = fieldMatch[1].trim();
-            currentLab.topics = splitResearchTopics(currentLab.fieldsRaw);
-            currentLab.fieldCategoryIds = matchFieldCategories(
-              currentLab.fieldsRaw,
-              config.fieldCategories
-            );
-            return;
-          }
-          var hpMatch = text.match(/^HP\s*[:：]\s*(.*)$/i);
-          if (hpMatch) {
-            var anchor = li.querySelector('a[href]');
-            var candidateUrl = anchor ? anchor.getAttribute('href') : hpMatch[1].trim();
-            if (isSafeHttpUrl(candidateUrl)) {
-              currentLab.url = candidateUrl.trim();
-            }
-          }
-        });
-      }
-    });
-    finalizeLab();
-
-    var fieldLabelById = {};
-    (config.fieldCategories || []).forEach(function (fc) {
-      fieldLabelById[fc.id] = fc.label;
-    });
-
-    labs.forEach(function (lab) {
-      var fieldLabels = lab.fieldCategoryIds.map(function (id) {
-        return fieldLabelById[id] || '';
-      });
-      lab.searchText = normalizeText(
-        [
-          lab.section,
-          lab.organization,
-          lab.labName,
-          lab.rawHeading,
-          lab.pi,
-          lab.fieldsRaw,
-          fieldLabels.join(' '),
-          lab.prefecture,
-          lab.campus,
-          lab.regionLabel
-        ].join(' ')
-      );
-    });
-
-    return { introNodes: introNodes, labs: labs };
   }
 
   function initLabExplorer() {
     var root = document.getElementById('qlab-explorer');
     var sourceEl = document.getElementById('qlab-source');
-    var configEl = document.getElementById('qlab-location-data');
-    if (!root || !sourceEl || !configEl || typeof window.L === 'undefined') {
+    var introSourceEl = document.getElementById('qlab-intro-source');
+    var dataEl = document.getElementById('qlab-data');
+    if (!root || !sourceEl || !dataEl || typeof window.L === 'undefined') {
       return;
     }
 
-    var config;
+    var dataset;
     try {
-      config = JSON.parse(configEl.textContent || '{}');
+      dataset = JSON.parse(dataEl.textContent || '{}');
     } catch (e) {
       return;
     }
 
-    var parsed = parseLabsFromSource(sourceEl, config);
-    var allLabs = parsed.labs;
+    var regions = Array.isArray(dataset.regions) ? dataset.regions : [];
+    var fieldCategories = Array.isArray(dataset.fieldCategories) ? dataset.fieldCategories : [];
+    var fieldLabelMap = {};
+    fieldCategories.forEach(function (fc) {
+      fieldLabelMap[fc.id] = fc.label;
+    });
+
+    var allLabs = prepareLabs(dataset.labs, fieldLabelMap);
     if (!allLabs.length) return;
 
-    // Populate lead paragraph and collapsible policy details from original markdown intro
+    // Populate lead paragraph and collapsible policy details from _index.md intro
     var leadEl = document.getElementById('qlab-lead');
     var policyBody = document.getElementById('qlab-policy-body');
-    if (parsed.introNodes.length) {
-      if (leadEl && parsed.introNodes[0]) {
-        leadEl.textContent = (parsed.introNodes[0].textContent || '').trim();
+    if (introSourceEl) {
+      var introNodes = Array.prototype.slice.call(introSourceEl.children);
+      if (leadEl && introNodes[0]) {
+        leadEl.textContent = (introNodes[0].textContent || '').trim();
       }
       if (policyBody) {
         policyBody.innerHTML = '';
-        parsed.introNodes.slice(1).forEach(function (node) {
-          policyBody.appendChild(node);
+        introNodes.slice(1).forEach(function (node) {
+          policyBody.appendChild(node.cloneNode(true));
         });
       }
     }
 
-    // Activate enhanced UI and hide raw markdown source by default
+    // Activate enhanced UI and hide raw text list by default
     root.hidden = false;
     sourceEl.classList.add('qlab-source-hidden');
 
@@ -347,24 +145,18 @@
     var toolbarEl = document.getElementById('qlab-toolbar');
     var policyEl = document.getElementById('qlab-policy');
 
-    // Category labels lookup (used for organization dropdown optgroups)
     var categoryLabelMap = {
       university: '大学',
       institute: '研究機関・センター',
       corporate: '企業研究機関'
     };
-    var fieldLabelMap = {};
-    (config.fieldCategories || []).forEach(function (fc) {
-      fieldLabelMap[fc.id] = fc.label;
-    });
 
-    // Application state
     var state = {
       q: '',
       tags: [],
       pref: '',
       org: '',
-      campusKeys: null, // array of campusKeys selected on map, or null
+      campusKeys: null,
       campusLabel: '',
       tileStyle: 'pale',
       viewMode: 'interactive'
@@ -388,14 +180,20 @@
       renderAll();
     }
 
-    // Restore initial state from URL query params
     function readStateFromUrl() {
       if (typeof window.URLSearchParams === 'undefined') return;
       var params = new URLSearchParams(window.location.search);
       state.q = params.get('q') || '';
       var tagsParam = params.get('tags') || params.get('field') || '';
       state.tags = tagsParam
-        ? tagsParam.split(',').map(function (s) { return s.trim(); }).filter(function (id) { return !!fieldLabelMap[id]; })
+        ? tagsParam
+            .split(',')
+            .map(function (s) {
+              return s.trim();
+            })
+            .filter(function (id) {
+              return !!fieldLabelMap[id];
+            })
         : [];
       state.pref = params.get('pref') || '';
       state.org = params.get('org') || '';
@@ -405,9 +203,7 @@
         var matchedLab = allLabs.find(function (l) {
           return l.campusKey === campusParam;
         });
-        state.campusLabel = matchedLab
-          ? matchedLab.prefecture + ' ' + matchedLab.campus
-          : '';
+        state.campusLabel = matchedLab ? matchedLab.prefecture + ' ' + matchedLab.campus : '';
       }
     }
 
@@ -428,9 +224,7 @@
       window.history.replaceState(null, '', nextUrl);
     }
 
-    // Build static filter dropdown options and field chips
     function populateFilterOptions() {
-      // Prefectures grouped by region
       var prefCounts = {};
       allLabs.forEach(function (lab) {
         if (lab.prefecture) {
@@ -444,7 +238,7 @@
       allPrefOpt.textContent = '都道府県：すべて';
       prefSelect.appendChild(allPrefOpt);
 
-      (config.regions || []).forEach(function (region) {
+      regions.forEach(function (region) {
         var activePrefs = (region.prefectures || []).filter(function (p) {
           return prefCounts[p] > 0;
         });
@@ -460,7 +254,6 @@
         prefSelect.appendChild(group);
       });
 
-      // Organizations grouped by category
       var orgGroups = { university: [], institute: [], corporate: [] };
       var orgCounts = {};
       allLabs.forEach(function (lab) {
@@ -493,7 +286,6 @@
         orgSelect.appendChild(group);
       });
 
-      // Field category quick-filter chips
       var fieldCounts = {};
       allLabs.forEach(function (lab) {
         lab.fieldCategoryIds.forEach(function (fid) {
@@ -509,7 +301,7 @@
       allChip.textContent = 'すべて';
       fieldChipsEl.appendChild(allChip);
 
-      (config.fieldCategories || []).forEach(function (fc) {
+      fieldCategories.forEach(function (fc) {
         var count = fieldCounts[fc.id] || 0;
         if (!count) return;
         var btn = document.createElement('button');
@@ -566,7 +358,6 @@
 
     var markerLayer = window.L.layerGroup().addTo(map);
 
-    // Filtering logic
     function getBaseFilteredLabs() {
       var tokens = normalizeText(state.q).split(/\s+/).filter(Boolean);
       return allLabs.filter(function (lab) {
@@ -595,7 +386,6 @@
       });
     }
 
-    // Group mapped labs by campusKey, then cluster in screen space
     function buildCampuses(labs) {
       var byKey = {};
       var list = [];
@@ -628,7 +418,6 @@
           pt: map.latLngToContainerPoint([c.lat, c.lng])
         };
       });
-      // Sort descending by lab count so major hubs anchor clusters stably
       projected.sort(function (a, b) {
         return b.campus.labs.length - a.campus.labs.length;
       });
@@ -874,7 +663,7 @@
         empty.className = 'qlab-empty';
         empty.innerHTML =
           '<p class="qlab-empty-title">条件に一致する研究室が見つかりませんでした</p>' +
-          '<p class="qlab-empty-desc">検索キーワードや地域・研究分野の条件を変更してお試しください。</p>' +
+          '<p class="qlab-empty-desc">検索キーワードや地域・研究分野タグの条件を変更してお試しください。</p>' +
           '<button type="button" class="qlab-btn-secondary" id="qlab-empty-reset">条件をすべてリセット</button>';
         listEl.appendChild(empty);
         var emptyReset = empty.querySelector('#qlab-empty-reset');
@@ -884,7 +673,6 @@
         return;
       }
 
-      // Group visible labs by original Markdown section (North to South / Institutes / Corporate)
       var groups = [];
       var groupMap = {};
       visibleLabs.forEach(function (lab) {
@@ -915,10 +703,8 @@
             card.classList.add('is-highlighted');
           }
 
-          // Title line: mirrors original "研究室名 (PI名)" with docdock link blue
           var titleWrap = document.createElement('div');
           titleWrap.className = 'qlab-card-title';
-          var displayTitle = lab.labName;
 
           if (lab.url) {
             var link = document.createElement('a');
@@ -926,7 +712,7 @@
             link.target = '_blank';
             link.rel = 'noopener noreferrer';
             link.className = 'qlab-card-link';
-            link.textContent = displayTitle;
+            link.textContent = lab.labName;
             var extIcon = document.createElement('i');
             extIcon.className = 'fa fa-external-link qlab-ext-icon';
             extIcon.setAttribute('aria-hidden', 'true');
@@ -934,7 +720,7 @@
             titleWrap.appendChild(link);
           } else {
             var span = document.createElement('span');
-            span.textContent = displayTitle;
+            span.textContent = lab.labName;
             titleWrap.appendChild(span);
           }
 
@@ -953,7 +739,6 @@
           }
           card.appendChild(titleWrap);
 
-          // Research fields line: mirrors "- 研究分野: ..." with clickable inline topics
           if (lab.topics.length) {
             var fieldsEl = document.createElement('p');
             fieldsEl.className = 'qlab-card-meta';
@@ -986,7 +771,6 @@
             card.appendChild(fieldsEl);
           }
 
-          // Clickable field category tags
           if (lab.fieldCategoryIds.length) {
             var tagsWrap = document.createElement('div');
             tagsWrap.className = 'qlab-card-tags';
@@ -1009,7 +793,6 @@
             card.appendChild(tagsWrap);
           }
 
-          // Footer row: understated map location button
           var footerRow = document.createElement('div');
           footerRow.className = 'qlab-card-footer';
 
@@ -1080,7 +863,6 @@
       var baseLabs = getBaseFilteredLabs();
       lastBaseLabs = baseLabs;
 
-      // Clear stale campus selection if none of its labs remain in baseLabs
       if (state.campusKeys && state.campusKeys.length) {
         var stillPresent = baseLabs.some(function (lab) {
           return state.campusKeys.indexOf(lab.campusKey) !== -1;
@@ -1114,7 +896,6 @@
       renderAll();
     }
 
-    // Event bindings
     var debounceTimer = null;
     searchInput.addEventListener('input', function () {
       var val = searchInput.value;
@@ -1154,8 +935,7 @@
     fieldChipsEl.addEventListener('click', function (e) {
       var btn = e.target.closest('.qlab-field-chip');
       if (!btn) return;
-      var fid = btn.getAttribute('data-field-id') || '';
-      toggleFieldTag(fid);
+      toggleFieldTag(btn.getAttribute('data-field-id') || '');
     });
 
     fitJapanBtn.addEventListener('click', function () {
@@ -1205,7 +985,6 @@
       });
     });
 
-    // Re-cluster smoothly on zoom/resize
     map.on('zoomend', function () {
       renderMarkers(lastBaseLabs);
     });
@@ -1221,7 +1000,6 @@
       }, 150);
     });
 
-    // Boot
     populateFilterOptions();
     readStateFromUrl();
     var hasInitialFilter = !!(

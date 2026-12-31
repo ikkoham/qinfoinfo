@@ -6,8 +6,9 @@ This document outlines the rules, directory structures, and contribution workflo
 
 ## 1. Scope and Criteria
 
-The main directory for research laboratories is located at:
-- `content/lab/_index.md`
+The main structured database for research laboratories is located at:
+- `data/labs.yaml` (single source of truth; Hugo builds both `/lab/` HTML and `/lab/index.json` from this file)
+- `content/lab/_index.md` (editorial intro and inclusion policy prose only)
 
 ### Eligible Research Fields
 A laboratory or research group is eligible for inclusion if its primary research encompasses quantum information, quantum computing, or related quantum technologies, including:
@@ -67,27 +68,28 @@ Within each university/institution, lab entries **must be sorted alphabetically 
 
 ## 3. Entry Format and Conventions
 
-Each laboratory entry must follow this structure:
+Each laboratory entry in `data/labs.yaml` follows this YAML structure beneath its university/institution in `sections`:
 
-```markdown
-### [Department / Division] [Laboratory Name] ([PI Full Name])
-- 研究分野: [Research fields]
-- HP: [URL or TBA]
+```yaml
+      - name: システム情報系 量子計算理論研究室
+        pi: [高橋 康博]
+        fields: [量子計算理論, 量子アルゴリズム, 計算量理論]
+        url: "https://www.cs.tsukuba.ac.jp/~ya.takahashi/qct-lab/"
 ```
 
 ### Conventions:
-- **Heading level**: Always `###` for individual lab entries beneath the `## [University Name]` section.
-- **PI Name**: Full name in parentheses, e.g., `(高橋 康博)`. Do not append titles such as `教授` or `先生`.
+- **Campus coordinates (`campuses` / `default_campus` / `campus`)**:
+  - Each university section defines a `default_campus` referencing a key in `campuses`.
+  - Adding a lab at the university's default campus does **not** require specifying `campus` on the lab entry.
+  - If a lab is on a different campus (e.g., Komaba vs. Hongo) or under `研究機関・センター` / `企業研究機関`, specify `campus: <campus-id>` (and add a new key to `campuses` if it does not exist yet).
+  - Under `研究機関・センター` and `企業研究機関`, also set `organization` to the parent institution/company name.
+- **PI Name (`pi`)**: Array of full names without honorifics (e.g., `pi: [高橋 康博]`, or `pi: [西村 治道, ブシェーミ フランチェスコ]` for co-PIs). Omit `pi` for corporate labs without a single named PI.
 - **Department naming**: Avoid prefixing with `大学院` unless it is the standard or necessary distinction (e.g., prefer `情報科学研究科` or `システム情報系` over `大学院情報科学研究科`).
-- **Research Fields (`研究分野`)**: List only quantum-related fields separated by middle dots (`・`) or commas, even if the lab also works on other unrelated topics.
-- **Homepage (`HP`)**:
+- **Research Fields (`fields`)**: Array of concise quantum-related topics. The 7 high-level field tags (`#分野タグ`) are automatically derived at Hugo build time from `field_categories` keywords (an optional `tags: [...]` field can override if needed).
+- **Homepage (`url`)**:
   - Always verify that the URL is public, accessible without login (e.g. avoid private Google Sites), and returns HTTP 200 (no broken redirects or 404s).
   - Prefer the official lab website or dedicated researcher page over general department directories.
-  - If no official or personal website exists or is currently under preparation, specify `TBA`.
-- **Interactive Map Coordinates (`data/lab_locations.json`)**:
-  - The `/lab/` interactive map and search UI automatically reads all laboratory entries directly from `content/lab/_index.md`.
-  - Adding a lab under an existing university automatically places it on the map without modifying any other file.
-  - If adding a brand-new university/institution or a lab on a different campus, add its prefecture, campus label, and approximate coordinates to `data/lab_locations.json`.
+  - If no official or personal website exists or is currently under preparation, omit `url` (renders as `TBA`).
 
 ---
 
@@ -110,13 +112,13 @@ Each laboratory entry must follow this structure:
 3. **Make edits and verify locally**:
    - Check URL validity.
    - Ensure alphabetical ordering within the university.
-   - Run Hugo build to confirm there are no syntax or template errors:
+   - Run Hugo build to confirm there are no YAML syntax or template errors and that `public/lab/index.json` generates cleanly:
      ```bash
      hugo --minify
      ```
 4. **Commit with descriptive message**:
    ```bash
-   git add content/lab/_index.md
+   git add data/labs.yaml
    git commit -m "Add [PI Name] ([University Name]) to lab directory"
    ```
 5. **Push branch and create PR**:

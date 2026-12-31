@@ -1,4 +1,5 @@
 {{ define "main" }}
+{{- $dataset := partial "lab-dataset.html" . -}}
 <div id="qlab-explorer" class="qlab-explorer" hidden>
   <div id="qlab-intro-bar" class="qlab-intro-bar">
     <p id="qlab-lead" class="qlab-lead"></p>
@@ -81,15 +82,30 @@
     ※ 地図上の位置は各キャンパス・研究拠点付近の目安です。
     地図データ：<a href="https://maps.gsi.go.jp/development/ichiran.html" target="_blank" rel="noopener noreferrer">地理院タイル（国土地理院）</a> /
     <a href="https://leafletjs.com/" target="_blank" rel="noopener noreferrer">Leaflet</a> ・
-    掲載内容の追加・修正は <a href="https://github.com/ikkoham/qinfoinfo" target="_blank" rel="noopener noreferrer">GitHub</a> の Pull Request または Issue にてお知らせください。
+    データ：<a href="{{ "lab/index.json" | relURL }}" target="_blank" rel="noopener noreferrer">JSON</a> ・
+    追加・修正：<a href="https://github.com/ikkoham/qinfoinfo/blob/main/data/labs.yaml" target="_blank" rel="noopener noreferrer">GitHub (data/labs.yaml)</a>
   </p>
 </div>
 
 <div id="qlab-source" class="qlab-source">
-  {{ .Content }}
+  <div id="qlab-intro-source">{{ .Content }}</div>
+  {{- range $sec := .Site.Data.labs.sections }}
+  <h2>{{ $sec.title }}</h2>
+  {{- range $lab := $sec.labs }}
+  <h3>{{ $lab.name }}{{ with $lab.pi }} ({{ delimit . ", " }}){{ end }}</h3>
+  <ul>
+    <li>研究分野: {{ delimit ($lab.fields | default slice) "・" }}</li>
+    {{- if $lab.url }}
+    <li>HP: <a href="{{ $lab.url }}" target="_blank" rel="noopener noreferrer">{{ $lab.url }}</a></li>
+    {{- else }}
+    <li>HP: TBA</li>
+    {{- end }}
+  </ul>
+  {{- end }}
+  {{- end }}
 </div>
 
-<script type="application/json" id="qlab-location-data">{{ .Site.Data.lab_locations | jsonify | safeJS }}</script>
+<script type="application/json" id="qlab-data">{{ $dataset | jsonify | safeJS }}</script>
 <script defer src="{{ "vendor/leaflet/leaflet.js" | relURL }}"></script>
 <script defer src="{{ "js/lab-explorer.js" | relURL }}"></script>
 {{ end }}

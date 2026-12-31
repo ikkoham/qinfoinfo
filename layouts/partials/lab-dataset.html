@@ -1,0 +1,94 @@
+{{- $data := .Site.Data.labs -}}
+{{- $regions := $data.regions | default slice -}}
+{{- $rawCategories := $data.field_categories | default slice -}}
+{{- $campuses := $data.campuses | default dict -}}
+{{- $sections := $data.sections | default slice -}}
+
+{{- /* Build prefecture -> region lookup */ -}}
+{{- $prefToRegion := dict -}}
+{{- range $regions -}}
+  {{- $regionLabel := .label -}}
+  {{- range .prefectures -}}
+    {{- $prefToRegion = merge $prefToRegion (dict . $regionLabel) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- /* Public field category list (id + label) */ -}}
+{{- $fieldCategories := slice -}}
+{{- range $rawCategories -}}
+  {{- $fieldCategories = $fieldCategories | append (dict "id" .id "label" .label) -}}
+{{- end -}}
+
+{{- /* Resolve all labs with campus coordinates and field tags */ -}}
+{{- $labs := slice -}}
+{{- $counter := 0 -}}
+{{- range $sec := $sections -}}
+  {{- $secTitle := $sec.title -}}
+  {{- $secCategory := $sec.category | default "university" -}}
+  {{- $secDefaultCampus := $sec.default_campus | default "" -}}
+  {{- range $lab := $sec.labs -}}
+    {{- $counter = add $counter 1 -}}
+    {{- $org := $lab.organization | default $secTitle -}}
+    {{- $piList := $lab.pi | default slice -}}
+    {{- $fieldsList := $lab.fields | default slice -}}
+    {{- $url := $lab.url | default "" -}}
+    {{- $campusId := $lab.campus | default $secDefaultCampus -}}
+    {{- $campus := dict -}}
+    {{- if $campusId -}}
+      {{- $found := index $campuses $campusId -}}
+      {{- if $found -}}
+        {{- $campus = $found -}}
+      {{- end -}}
+    {{- end -}}
+    {{- $pref := index $campus "prefecture" | default "" -}}
+    {{- $campusName := index $campus "name" | default "" -}}
+    {{- $regionLabel := "" -}}
+    {{- if $pref -}}
+      {{- $regionLabel = index $prefToRegion $pref | default "" -}}
+    {{- end -}}
+
+    {{- /* Derive field category tags unless explicitly specified in YAML */ -}}
+    {{- $tags := slice -}}
+    {{- if $lab.tags -}}
+      {{- $tags = $lab.tags -}}
+    {{- else -}}
+      {{- $fieldsLower := lower (delimit $fieldsList " ") -}}
+      {{- range $fc := $rawCategories -}}
+        {{- $matched := false -}}
+        {{- range $kw := $fc.keywords -}}
+          {{- if in $fieldsLower (lower $kw) -}}
+            {{- $matched = true -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if $matched -}}
+          {{- $tags = $tags | append $fc.id -}}
+        {{- end -}}
+      {{- end -}}
+    {{- end -}}
+
+    {{- $entry := dict
+      "id" (printf "lab-%d" $counter)
+      "section" $secTitle
+      "category" $secCategory
+      "organization" $org
+      "name" $lab.name
+      "pi" $piList
+      "fields" $fieldsList
+      "tags" $tags
+      "url" $url
+      "prefecture" $pref
+      "region" $regionLabel
+      "campusId" $campusId
+      "campus" $campusName
+      "lat" (index $campus "lat")
+      "lng" (index $campus "lng")
+    -}}
+    {{- $labs = $labs | append $entry -}}
+  {{- end -}}
+{{- end -}}
+
+{{- return (dict
+  "regions" $regions
+  "fieldCategories" $fieldCategories
+  "labs" $labs
+) -}}
