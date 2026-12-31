@@ -1353,6 +1353,7 @@ sections:
   - title: 産業技術総合研究所
     category: institute
     default_campus: aist-tsukuba
+    # NOTE: 更新時点で unit.aist.go.jp がアクセス不可のため、復旧後に全チームの最新チーム長 (pi)・個別チームURL・あいうえお順を再検証すること
     labs:
       - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子センサー研究チーム
         pi: [天谷 康孝]
@@ -1378,6 +1379,7 @@ sections:
         pi: [簑原 誠人]
         fields: [超伝導量子コンピュータ, 極低温高周波技術, 量子ハードウェアシステム]
         url: "https://unit.aist.go.jp/g-quat/"
+      # TODO: unit.aist.go.jp 復旧後に以下3チームのチーム長 (pi) および個別URLを確認・追記し、あいうえお順に並べ替える
       - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子アプリケーションチーム
         fields: [量子アルゴリズム, 量子計算応用, 量子CAE, 量子アニーリング, 組合せ最適化]
         url: "https://unit.aist.go.jp/g-quat/"
