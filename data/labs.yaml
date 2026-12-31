@@ -381,11 +381,21 @@ campuses:
     name: 小金井市・NICT本部
     lat: 35.7069
     lng: 139.4889
+  nict-kobe:
+    prefecture: 兵庫県
+    name: 神戸市西区・未来ICT研究所
+    lat: 34.7116
+    lng: 134.9506
   qst-chiba:
     prefecture: 千葉県
     name: 千葉市稲毛区・千葉地区
     lat: 35.6353
     lng: 140.1045
+  qst-takasaki:
+    prefecture: 群馬県
+    name: 高崎市・高崎量子技術基盤研究所
+    lat: 36.3017
+    lng: 139.0785
   ims-okazaki:
     prefecture: 愛知県
     name: 岡崎市・明大寺地区
@@ -1255,55 +1265,230 @@ sections:
         fields: [乱数と非線形現象を含む量子力学の基礎, 量子インターネット, 量子計算]
         url: "https://www.oist.jp/ja/research/research-units/qed"
 
-  - title: 研究機関・センター
+  - title: 理化学研究所
     category: institute
+    default_campus: riken-wako
     labs:
-      - name: 理化学研究所 量子コンピュータ研究センター
-        organization: 理化学研究所
-        pi: [中村 泰信, 古澤 明, 樽茶 清悟]
-        campus: riken-wako
-        fields: [超伝導量子コンピュータ, 光量子コンピュータ, 半導体量子ビット, 量子計算理論, 量子アーキテクチャ]
-        url: "https://rqc.riken.jp/"
+      - name: 量子コンピュータ研究センター ナノフォトニック共振器量子電気力学研究チーム
+        pi: [青木 隆朗]
+        fields: [ナノフォトニクス, 共振器QED, 量子ネットワーク, 冷却原子]
+        url: "https://www.riken.jp/research/labs/rqc/nanophoton_cav_qed/index.html"
+      - name: 量子コンピュータ研究センター 超伝導量子エレクトロニクス連携研究ユニット
+        pi: [阿部 英介]
+        fields: [超伝導量子回路, 超伝導量子ビット, マイクロ波量子制御]
+        url: "https://www.riken.jp/research/labs/rqc/superconduct_qtm_electron_joint/index.html"
       - name: 光量子工学研究センター 時空間エンジニアリング研究チーム
-        organization: 理化学研究所
         pi: [香取 秀俊]
-        campus: riken-wako
         fields: [光格子時計, 量子計測, 相対論的測地学]
         url: "https://www.riken.jp/research/labs/rap/spacetime_eng/index.html"
-      - name: 産業技術総合研究所 量子・AI融合技術ビジネス開発グローバル研究センター
-        organization: 産業技術総合研究所
-        pi: [益 一哉, 門脇 正史]
-        campus: aist-tsukuba
-        fields: [超伝導量子コンピュータ, 量子アニーリング, 量子デバイス評価, 量子古典ハイブリッド基盤 (ABCI-Q)]
+      - name: 量子コンピュータ研究センター 浮揚電子量子情報理研白眉研究チーム
+        pi: [川上 恵里加]
+        fields: [ヘリウム表面浮揚電子, 量子ビット, 量子コンピュータ]
+        url: "https://www.riken.jp/research/labs/rqc/floatelectron_based_qtm_inf_riken_hakubi/"
+      - name: 量子コンピュータ研究センター 量子複雑性解析理研白眉研究チーム
+        pi: [桑原 知剛]
+        fields: [量子多体系, ハミルトニアン複雑性, 量子情報理論, 量子アルゴリズム]
+        url: "https://www.riken.jp/research/labs/rqc/anl_qtm_compl_riken_hakubi/index.html"
+      - name: 量子コンピュータ研究センター 量子コンピュータアーキテクチャ研究チーム
+        pi: [後藤 隼人]
+        fields: [誤り耐性量子計算, 量子誤り訂正, 量子コンピュータアーキテクチャ]
+        url: "https://www.riken.jp/research/labs/rqc/qtm_comput_arch_res/index.html"
+      - name: 量子コンピュータ研究センター 量子計算機システムデザイン研究チーム
+        pi: [鈴木 泰成]
+        fields: [誤り耐性量子計算, 計算機アーキテクチャ, 量子ソフトウェア, 量子HPC連携]
+        url: "https://www.riken.jp/research/labs/rqc/qtm-comput-sd-res/index.html"
+      - name: 量子コンピュータ研究センター 超伝導量子計算システム研究ユニット
+        pi: [田渕 豊]
+        fields: [超伝導量子コンピュータ, 量子制御, 量子システム]
+        url: "https://www.riken.jp/research/labs/rqc/superconduct_qtm_comput_sys/index.html"
+      - name: 量子コンピュータ研究センター 半導体量子情報デバイス研究チーム
+        pi: [樽茶 清悟]
+        fields: [半導体量子ドット, スピン量子ビット, 量子デバイス]
+        url: "https://www.riken.jp/research/labs/rqc/semiconductor_qtm_inf_device/index.html"
+      - name: 量子コンピュータ研究センター 冷却原子量子システム研究チーム
+        pi: [Sylvain de Léséleuc]
+        fields: [冷却原子, 中性原子量子コンピュータ, 光ピンセット, 量子光学]
+        url: "https://www.riken.jp/research/labs/rqc/cold_atom_qtm_sys/index.html"
+      - name: 量子コンピュータ研究センター 超伝導量子エレクトロニクス研究チーム
+        pi: [中村 泰信]
+        fields: [超伝導量子コンピュータ, 超伝導量子エレクトロニクス, 量子マグノニクス]
+        url: "https://www.riken.jp/research/labs/rqc/superconduct_qtm_electron/"
+      - name: 量子コンピュータ研究センター ハイブリッド量子回路研究チーム
+        pi: [野口 篤史]
+        fields: [ハイブリッド量子回路, 超伝導量子ビット, イオントラップ]
+        url: "https://www.riken.jp/research/labs/rqc/hybrid_qtm_circ/index.html"
+      - name: 量子コンピュータ研究センター 量子情報物理理論研究チーム
+        pi: [Franco Nori]
+        fields: [超伝導量子回路, 量子光学, 開放量子系, 量子ソフトウェア (QuTiP)]
+        url: "https://www.riken.jp/research/labs/rqc/qtm_inf_phys_theor_res/"
+      - name: 量子コンピュータ研究センター 量子多体ダイナミクス研究チーム
+        pi: [福原 武]
+        fields: [冷却原子, 光格子, 量子多体ダイナミクス, 量子シミュレーション]
+        url: "https://www.riken.jp/research/labs/rqc/qtm_mbody_dyn/index.html"
+      - name: 量子コンピュータ研究センター 量子計算理論研究チーム
+        pi: [藤井 啓祐]
+        fields: [量子計算理論, 誤り耐性量子計算, 量子機械学習, 量子多体系]
+        url: "https://www.riken.jp/research/labs/rqc/qtm_comput_theor/index.html"
+      - name: 量子コンピュータ研究センター 光量子計算研究チーム
+        pi: [古澤 明]
+        fields: [光量子コンピュータ, 量子テレポーテーション, 量子光学]
+        url: "https://www.riken.jp/research/labs/rqc/opt_qtm_comput_res/index.html"
+      - name: 量子コンピュータ研究センター 量子計算科学研究チーム
+        pi: [柚木 清司]
+        fields: [量子多体系, 量子アルゴリズム, 量子HPC連携, テンソルネットワーク]
+        url: "https://www.riken.jp/research/labs/rqc/qtm_comput_sci_res/index.html"
+      - name: 量子コンピュータ研究センター 光量子制御研究チーム
+        pi: [米澤 英宏]
+        fields: [光量子コンピュータ, 量子光学, 量子制御, 量子推定]
+        url: "https://www.riken.jp/research/labs/rqc/opt_qtm_ctrl_res/index.html"
+      - name: 量子コンピュータ研究センター 数理量子情報理研白眉研究チーム
+        pi: [Bartosz Regula]
+        fields: [量子情報理論, 量子リソース理論, エンタングルメント, 数理物理学]
+        url: "https://www.riken.jp/research/labs/rqc/math_qtm_inf_riken_hakubi/index.html"
+      - name: 量子コンピュータ研究センター 半導体量子情報デバイス理論研究チーム
+        pi: [Daniel Loss]
+        fields: [半導体量子ドット, スピン量子ビット, 量子情報処理]
+        url: "https://www.riken.jp/research/labs/rqc/semiconductor_qtm_inf_device_theor/index.html"
+
+  - title: 産業技術総合研究所
+    category: institute
+    default_campus: aist-tsukuba
+    labs:
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子センサー研究チーム
+        pi: [天谷 康孝]
+        fields: [ダイヤモンドNV中心, 量子センシング, 磁気計測, 電気計測標準]
         url: "https://unit.aist.go.jp/g-quat/"
-      - name: 国立情報学研究所 情報学プリンシプル研究系
-        organization: 国立情報学研究所
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子デバイス計測チーム
+        pi: [猪股 邦宏]
+        fields: [超伝導量子ビット, マイクロ波共振器, 極低温計測, 量子極限増幅器]
+        url: "https://unit.aist.go.jp/g-quat/"
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子・AIクラウド研究チーム
+        pi: [滝澤 真一朗]
+        fields: [量子古典ハイブリッド基盤 (ABCI-Q), 量子HPC連携, 量子クラウド, システムソフトウェア]
+        url: "https://unit.aist.go.jp/g-quat/"
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子ハードウェアコンポーネント研究開発チーム
+        pi: [中村 秀司]
+        fields: [量子ハードウェア評価テストベッド (Qubed), 単電子制御, 低温マイクロ波計測, 量子デバイス評価]
+        url: "https://unit.aist.go.jp/g-quat/ja/groups/hcr.html"
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子デバイス研究チーム
+        pi: [藤井 剛]
+        fields: [超伝導量子ビット, 超伝導集積回路, 3次元実装, 超伝導デバイス試作 (Qufab)]
+        url: "https://unit.aist.go.jp/g-quat/ja/groups/drt.html"
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子ハードウェアシステム研究チーム
+        pi: [簑原 誠人]
+        fields: [超伝導量子コンピュータ, 極低温高周波技術, 量子ハードウェアシステム]
+        url: "https://unit.aist.go.jp/g-quat/"
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子アプリケーションチーム
+        fields: [量子アルゴリズム, 量子計算応用, 量子CAE, 量子アニーリング, 組合せ最適化]
+        url: "https://unit.aist.go.jp/g-quat/"
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子制御回路設計研究チーム
+        fields: [量子制御回路, 超伝導回路, 極低温エレクトロニクス, 電磁シミュレーション]
+        url: "https://unit.aist.go.jp/g-quat/"
+      - name: 量子・AI融合技術ビジネス開発グローバル研究センター 量子フォトニクスハードウェア研究チーム
+        fields: [光量子コンピュータ, 超伝導転移端センサー (TES), 光子数識別器, 量子フォトニクス]
+        url: "https://unit.aist.go.jp/g-quat/"
+
+  - title: 国立情報学研究所
+    category: institute
+    default_campus: nii-hitotsubashi
+    labs:
+      - name: 情報学プリンシプル研究系
         pi: [添田 彬仁]
-        campus: nii-hitotsubashi
         fields: [量子情報理論, 高階量子情報処理]
         url: "https://www.nii.ac.jp/faculty/informatics/soeda_akihito/"
-      - name: 国立情報学研究所 情報学プリンシプル研究系
-        organization: 国立情報学研究所
+      - name: 情報学プリンシプル研究系
         pi: [松本 啓史]
-        campus: nii-hitotsubashi
         fields: [量子情報理論, 量子統計推測]
         url: "https://www.nii.ac.jp/faculty/informatics/matsumoto_keiji/"
-      - name: 情報通信研究機構 量子ICT協創センター
-        organization: 情報通信研究機構
-        pi: [佐々木 雅英, 藤原 幹生]
-        campus: nict-koganei
-        fields: [量子暗号通信 (QKD), 量子ネットワーク, 超伝導単一光子検出器 (SSPD)]
-        url: "https://www2.nict.go.jp/qictcc/"
-      - name: 量子科学技術研究開発機構 量子生命科学研究所
-        organization: 量子科学技術研究開発機構
-        pi: [馬場 嘉信]
-        campus: qst-chiba
-        fields: [量子生命科学, ダイヤモンド量子センサ, 量子イメージング]
-        url: "https://www.qst.go.jp/site/qls/"
-      - name: 分子科学研究所 光分子科学研究領域 大森研究室
-        organization: 分子科学研究所
+
+  - title: 情報通信研究機構
+    category: institute
+    default_campus: nict-koganei
+    labs:
+      - name: サイバーセキュリティ研究所 セキュリティ基盤研究室
+        pi: [小川 一人]
+        fields: [耐量子計算機暗号 (PQC), 格子暗号, 情報セキュリティ]
+        url: "https://sfl.nict.go.jp/"
+      - name: 未来ICT研究所 小金井フロンティア研究センター 量子ICT研究室
+        pi: [加藤 豪]
+        fields: [量子鍵配送 (QKD), 量子ネットワーク, 量子光学, イオントラップ]
+        url: "https://www.nict.go.jp/quantum/"
+      - name: 未来ICT研究所 フロンティア創造総合研究室 巨視的量子物理プロジェクト
+        pi: [仙場 浩一]
+        fields: [超伝導量子ビット, 超強結合量子系, 巨視的量子物理]
+        url: "https://www.nict.go.jp/frontier/mqp/"
+      - name: 未来ICT研究所 神戸フロンティア研究センター 超伝導ICT研究室
+        pi: [三木 茂人]
+        campus: nict-kobe
+        fields: [超伝導単一光子検出器 (SSPD), 超伝導量子デバイス, 超伝導共振器]
+        url: "https://www2.nict.go.jp/super/"
+
+  - title: 量子科学技術研究開発機構
+    category: institute
+    default_campus: qst-chiba
+    labs:
+      - name: 高崎量子技術基盤研究所 量子機能創製研究センター レーザー冷却イオングループ
+        pi: [赤木 浩]
+        campus: qst-takasaki
+        fields: [イオントラップ, レーザー冷却, 量子情報処理, 精密イオン注入]
+        url: "https://www.qst.go.jp/site/laser-cooled-ion/"
+      - name: 量子生命科学研究所 次世代量子センサーチーム
+        pi: [五十嵐 龍治]
+        fields: [ダイヤモンドNV中心, 生体ナノ量子センサ, 量子センシング, 量子生命科学]
+        url: "https://www.qst.go.jp/site/iqls/22442.html"
+      - name: 量子生命科学研究所 量子バイオエンジニアリングチーム
+        pi: [石綿 整]
+        fields: [ダイヤモンドNV中心, 生体ナノ量子センサ, 量子計測, 量子生命科学]
+        url: "https://www.qst.go.jp/site/iqls/91747.html"
+      - name: 高崎量子技術基盤研究所 量子機能創製研究センター 量子材料理論グループ
+        pi: [大島 武]
+        campus: qst-takasaki
+        fields: [第一原理計算, 量子材料シミュレーション, 量子アルゴリズム, 量子誤り緩和・訂正]
+        url: "https://www.qst.go.jp/site/q-material-theory/"
+      - name: 高崎量子技術基盤研究所 量子機能創製研究センター 量子材料機能化グループ
+        pi: [小野田 忍]
+        campus: qst-takasaki
+        fields: [ダイヤモンド・SiCスピン欠陥, 固体量子センサ, 量子ビット材料]
+        url: "https://www.qst.go.jp/site/semiconductor/"
+      - name: 高崎量子技術基盤研究所 量子機能創製研究センター 光スピン量子制御グループ
+        pi: [好田 誠]
+        campus: qst-takasaki
+        fields: [スピン量子制御, 半導体量子構造, スピンフォトニクス]
+        url: "https://kohdalab-material-tohoku.jp/top-qst/"
+      - name: 高崎量子技術基盤研究所 量子機能創製研究センター スピンフォトニクス量子物性機能グループ
+        pi: [境 誠司]
+        campus: qst-takasaki
+        fields: [スピンフォトニクス, 2次元量子材料, 量子物性]
+        url: "https://www.qst.go.jp/site/spinphotonics-ja/"
+      - name: 高崎量子技術基盤研究所 量子機能創製研究センター 希土類量子デバイスグループ
+        pi: [佐藤 真一郎]
+        campus: qst-takasaki
+        fields: [希土類量子ビット, 単一光子源, オンチップ量子もつれ光源, 量子センシング]
+        url: "https://www.qst.go.jp/site/reqdev/"
+      - name: 量子生命科学研究所 量子超偏極MRIチーム
+        pi: [高草木 洋一]
+        fields: [量子超偏極MRI, 磁気共鳴 (NMR/MRI), 量子センシング, 量子生命科学]
+        url: "https://www.qst.go.jp/site/iqls/44735.html"
+      - name: 量子生命科学研究所 量子生命情報科学チーム
+        pi: [八幡 憲明]
+        fields: [量子アニーリング, 量子着想計算, 量子生命情報科学]
+        url: "https://www.qst.go.jp/site/iqls/22529.html"
+      - name: 高崎量子技術基盤研究所 量子機能創製研究センター 量子センシング応用技術グループ
+        pi: [山崎 雄一]
+        campus: qst-takasaki
+        fields: [固体量子センサ, ダイヤモンド・SiCスピン欠陥, 量子センシング応用]
+        url: "https://www.qst.go.jp/site/quarc/"
+      - name: 量子生命科学研究所 量子再生医工学チーム
+        pi: [湯川 博]
+        fields: [生体ナノ量子センサ, 量子ドットバイオイメージング, 量子生命科学]
+        url: "https://www.qst.go.jp/site/iqls/44792.html"
+
+  - title: 分子科学研究所
+    category: institute
+    default_campus: ims-okazaki
+    labs:
+      - name: 光分子科学研究領域 大森研究室
         pi: [大森 賢治]
-        campus: ims-okazaki
         fields: [冷却原子, 超高速量子シミュレータ, 光ピンセット量子コンピュータ]
         url: "https://groups.ims.ac.jp/organization/ohmori_g/"
 
