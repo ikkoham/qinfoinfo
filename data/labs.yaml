@@ -635,6 +635,10 @@ sections:
         campus: utokyo-komaba
         fields: [非平衡統計力学, 量子熱力学, 情報熱力学, 量子基礎論]
         url: "https://sites.google.com/site/naotoshiraishiphys/home-jp"
+      - name: 工学系研究科 物理工学専攻 鈴木研究室
+        pi: [鈴木 泰成]
+        fields: [誤り耐性量子計算機, 量子計算機システム, 量子ソフトウェア]
+        url: "https://riken-qcsd.github.io/"
       - name: 大学院総合文化研究科 広域科学専攻 相関基礎科学系 高木研究室
         pi: [高木 隆司]
         campus: utokyo-komaba
