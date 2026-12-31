@@ -268,7 +268,15 @@
     });
     finalizeLab();
 
+    var fieldLabelById = {};
+    (config.fieldCategories || []).forEach(function (fc) {
+      fieldLabelById[fc.id] = fc.label;
+    });
+
     labs.forEach(function (lab) {
+      var fieldLabels = lab.fieldCategoryIds.map(function (id) {
+        return fieldLabelById[id] || '';
+      });
       lab.searchText = normalizeText(
         [
           lab.section,
@@ -277,6 +285,7 @@
           lab.rawHeading,
           lab.pi,
           lab.fieldsRaw,
+          fieldLabels.join(' '),
           lab.prefecture,
           lab.campus,
           lab.regionLabel
@@ -328,7 +337,6 @@
     // DOM elements
     var searchInput = document.getElementById('qlab-search');
     var searchClearBtn = document.getElementById('qlab-search-clear');
-    var catSelect = document.getElementById('qlab-category');
     var prefSelect = document.getElementById('qlab-prefecture');
     var orgSelect = document.getElementById('qlab-organization');
     var resetBtn = document.getElementById('qlab-reset');
@@ -344,16 +352,11 @@
     var toolbarEl = document.getElementById('qlab-toolbar');
     var policyEl = document.getElementById('qlab-policy');
 
-    // Category labels lookup
+    // Category labels lookup (used for organization dropdown optgroups)
     var categoryLabelMap = {
       university: '大学',
       institute: '研究機関・センター',
       corporate: '企業研究機関'
-    };
-    var categoryShortLabelMap = {
-      university: '大学',
-      institute: '研究機関',
-      corporate: '企業'
     };
     var fieldLabelMap = {};
     (config.fieldCategories || []).forEach(function (fc) {
@@ -363,7 +366,6 @@
     // Application state
     var state = {
       q: '',
-      cat: '',
       field: '',
       pref: '',
       org: '',
@@ -378,7 +380,6 @@
       if (typeof window.URLSearchParams === 'undefined') return;
       var params = new URLSearchParams(window.location.search);
       state.q = params.get('q') || '';
-      state.cat = params.get('cat') || '';
       state.field = params.get('field') || '';
       state.pref = params.get('pref') || '';
       state.org = params.get('org') || '';
@@ -400,7 +401,6 @@
       }
       var params = new URLSearchParams();
       if (state.q) params.set('q', state.q);
-      if (state.cat) params.set('cat', state.cat);
       if (state.field) params.set('field', state.field);
       if (state.pref) params.set('pref', state.pref);
       if (state.org) params.set('org', state.org);
@@ -553,7 +553,6 @@
     function getBaseFilteredLabs() {
       var tokens = normalizeText(state.q).split(/\s+/).filter(Boolean);
       return allLabs.filter(function (lab) {
-        if (state.cat && lab.category !== state.cat) return false;
         if (state.field && lab.fieldCategoryIds.indexOf(state.field) === -1) return false;
         if (state.pref && lab.prefecture !== state.pref) return false;
         if (state.org && lab.organization !== state.org) return false;
@@ -814,15 +813,6 @@
           }
         });
       }
-      if (state.cat) {
-        chips.push({
-          label: '種別: ' + (categoryLabelMap[state.cat] || state.cat),
-          onRemove: function () {
-            state.cat = '';
-            renderAll();
-          }
-        });
-      }
       if (state.org) {
         chips.push({
           label: '機関: ' + state.org,
@@ -1020,7 +1010,6 @@
     function syncControlUi() {
       if (searchInput.value !== state.q) searchInput.value = state.q;
       searchClearBtn.hidden = !state.q;
-      catSelect.value = state.cat;
       prefSelect.value = state.pref;
       orgSelect.value = state.org;
 
@@ -1033,7 +1022,6 @@
 
       var hasActiveFilter = !!(
         state.q ||
-        state.cat ||
         state.field ||
         state.pref ||
         state.org ||
@@ -1069,14 +1057,13 @@
 
       if (!opts.skipFit) {
         var isDefault =
-          !state.q && !state.cat && !state.field && !state.pref && !state.org && !state.campusKeys;
+          !state.q && !state.field && !state.pref && !state.org && !state.campusKeys;
         fitMapToLabs(visibleLabs, isDefault);
       }
     }
 
     function resetAllFilters() {
       state.q = '';
-      state.cat = '';
       state.field = '';
       state.pref = '';
       state.org = '';
@@ -1103,13 +1090,6 @@
       state.q = '';
       searchInput.value = '';
       searchInput.focus();
-      renderAll();
-    });
-
-    catSelect.addEventListener('change', function () {
-      state.cat = catSelect.value;
-      state.campusKeys = null;
-      state.campusLabel = '';
       renderAll();
     });
 
@@ -1206,7 +1186,7 @@
     populateFilterOptions();
     readStateFromUrl();
     var hasInitialFilter = !!(
-      state.q || state.cat || state.field || state.pref || state.org || state.campusKeys
+      state.q || state.field || state.pref || state.org || state.campusKeys
     );
     if (!hasInitialFilter) {
       fitJapanView(false);
